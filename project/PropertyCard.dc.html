@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div onClick="{{ onOpen }}" style="position:relative; width:100%; background:#ffffff; border:1px solid #eef0f4; border-radius:24px; overflow:hidden; box-shadow:0 10px 30px -16px rgba(13,18,32,0.18); cursor:pointer; transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;" style-hover="transform:translateY(-3px); box-shadow:0 22px 44px -18px rgba(13,18,32,0.30);">
+  <div style="position:relative; height:170px; background:{{ project.grad }};">
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,12,24,0) 38%, rgba(8,12,24,0.42) 100%);"></div>
+    <div style="position:absolute; inset:0; background-image:radial-gradient(120% 80% at 80% -10%, rgba(255,255,255,0.40), rgba(255,255,255,0) 55%);"></div>
+    <sc-if value="{{ project.rera }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; top:12px; left:12px; display:flex; align-items:center; gap:5px; padding:6px 10px; background:rgba(255,255,255,0.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.7); border-radius:999px; box-shadow:0 6px 16px -8px rgba(13,18,32,0.4);">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.8 1 2.8-2.2 2-.9 2.9-3 .2L12 22l-2.4-1.8-3-.2-.9-2.9-2.2-2 1-2.8-1-2.8 2.2-2 .9-2.9 3-.2L12 2z" fill="#00B67A"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:.04em; color:#0b1220;">RERA</span>
+      </div>
+    </sc-if>
+    <div onClick="{{ onSave }}" style="position:absolute; top:12px; right:12px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.7); border-radius:999px; box-shadow:0 6px 16px -8px rgba(13,18,32,0.4); transition:transform .2s ease;" style-active="transform:scale(0.88);">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="{{ heartFill }}" stroke="{{ heartStroke }}" stroke-width="2"><path d="M12 21s-7.5-4.6-10-9.2C.2 8.3 1.7 5 5 5c2 0 3.2 1.2 4 2.4C9.8 6.2 11 5 13 5c3.3 0 4.8 3.3 3 6.8C19.5 16.4 12 21 12 21z" stroke-linejoin="round"/></svg>
+    </div>
+    <div style="position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:6px; padding:5px 11px; background:{{ project.tagBg }}; border-radius:999px;">
+      <span style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:.02em; color:{{ project.tagColor }};">{{ project.tag }}</span>
+    </div>
+    <div style="position:absolute; right:12px; bottom:12px; display:flex; align-items:center; gap:4px; padding:5px 9px; background:rgba(8,12,24,0.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-radius:999px;">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="#FFC93C"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>
+      <span style="font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:700; color:#fff;">{{ project.rating }}</span>
+    </div>
+  </div>
+  <div style="padding:14px 15px 15px;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+      <div style="font-family:'Spectral',serif; font-size:18px; font-weight:600; color:#0b1220; line-height:1.15; letter-spacing:-.01em;">{{ project.title }}</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:4px; margin-top:5px;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8a93a6" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z" stroke-linejoin="round"/><circle cx="12" cy="11" r="2"/></svg>
+      <span style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; color:#6b7385;">{{ project.location }}</span>
+    </div>
+    <div style="display:flex; align-items:flex-end; gap:6px; margin-top:11px;">
+      <span style="font-family:'Hanken Grotesk',sans-serif; font-size:21px; font-weight:800; color:#0a4dff; letter-spacing:-.02em;">{{ project.price }}</span>
+      <span style="font-family:'Hanken Grotesk',sans-serif; font-size:11.5px; color:#8a93a6; padding-bottom:3px;">onwards</span>
+    </div>
+    <div style="display:flex; gap:7px; margin-top:12px;">
+      <div style="flex:1; display:flex; flex-direction:column; gap:2px; padding:8px 10px; background:#f6f7fa; border-radius:12px;">
+        <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#9aa2b2;">Config</span>
+        <span style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; font-weight:700; color:#0b1220;">{{ project.bhk }}</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:2px; padding:8px 10px; background:#f6f7fa; border-radius:12px;">
+        <span style="font-family:'Hanken Grotesk',sans-serif; font-size:10px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#9aa2b2;">Possession</span>
+        <span style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; font-weight:700; color:#0b1220;">{{ project.possession }}</span>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:7px; margin-top:13px; padding-top:13px; border-top:1px solid #f0f1f5;">
+      <div style="width:24px; height:24px; border-radius:8px; background:linear-gradient(135deg,#0a4dff,#3d72ff); display:flex; align-items:center; justify-content:center; font-family:'Hanken Grotesk',sans-serif; font-size:11px; font-weight:800; color:#fff;">{{ project.builderInitial }}</div>
+      <span style="font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; font-weight:600; color:#3a4256;">{{ project.builder }}</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-left:-2px;"><circle cx="12" cy="12" r="9" fill="#0a4dff"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:300,&quot;height&quot;:380},&quot;project&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;any&quot;},&quot;saved&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;onOpen&quot;:{&quot;editor&quot;:null},&quot;onSave&quot;:{&quot;editor&quot;:null}}">
+class Component extends DCLogic {
+  renderVals() {
+    const saved = !!this.props.saved;
+    return {
+      project: this.props.project || {},
+      onOpen: this.props.onOpen,
+      onSave: this.props.onSave || (() => {}),
+      heartFill: saved ? '#ff4d6d' : 'rgba(11,18,32,0.0)',
+      heartStroke: saved ? '#ff4d6d' : '#0b1220',
+    };
+  }
+}
+</script>
+</body>
+</html>

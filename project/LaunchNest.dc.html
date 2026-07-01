@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  body{margin:0;background:#0b1020;}
+  .nos::-webkit-scrollbar{display:none;}
+  .nos{scrollbar-width:none;}
+  @keyframes scrIn{from{opacity:0;transform:translateY(10px) scale(.995);}to{opacity:1;transform:none;}}
+  @keyframes popIn{0%{opacity:0;transform:scale(.86);}60%{opacity:1;transform:scale(1.03);}100%{transform:scale(1);}}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+  @keyframes floaty2{0%,100%{transform:translateY(0);}50%{transform:translateY(7px);}}
+  @keyframes ringPulse{0%{transform:scale(.7);opacity:.55;}70%{opacity:0;}100%{transform:scale(1.6);opacity:0;}}
+  @keyframes sweep{0%{transform:translateX(-120%);}100%{transform:translateX(220%);}}
+  @keyframes barGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail" data-bg-color="#0a2bb0">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0a2bb0"/>
+    <rect x="470" y="250" width="260" height="260" rx="74" fill="#ffffff"/>
+    <path d="M520 430 600 360 680 430" fill="none" stroke="#0a2bb0" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M540 415v75a10 10 0 0 0 10 10h100a10 10 0 0 0 10-10v-75" fill="none" stroke="#0a2bb0" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M570 460 595 485 645 440" fill="none" stroke="#00b67a" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="600" font-family="Georgia, serif" font-size="64" fill="#ffffff" text-anchor="middle">LaunchNest</text>
+  </svg>
+</template>
+
+<div style="min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:30px 16px;font-family:Manrope,system-ui,sans-serif;background:radial-gradient(130% 100% at 18% 8%,#16204a 0%,#0b1020 52%,#070a16 100%);">
+  <div style="position:relative;width:392px;height:850px;border-radius:56px;background:linear-gradient(160deg,#1c2336,#05070f);padding:11px;box-shadow:0 60px 120px -30px rgba(8,18,60,.7),0 0 0 1px rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.04);">
+    <div style="position:relative;width:100%;height:100%;border-radius:45px;overflow:hidden;background:#fbfbfd;">
+
+      <!-- status bar -->
+      <div style="position:absolute;top:0;left:0;right:0;height:54px;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:18px 28px 0;pointer-events:none;color:{{ statusColor }};font-weight:700;font-size:14px;letter-spacing:.3px;">
+        <span>9:41</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="4" width="3" height="8" rx="1" fill="currentColor"/><rect x="10" y="1.5" width="3" height="10.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor" opacity=".4"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><path d="M8.5 2.4c2 0 3.8.8 5.1 2l1.3-1.4A9.3 9.3 0 0 0 8.5.6 9.3 9.3 0 0 0 2 3l1.4 1.4a7.3 7.3 0 0 1 5.1-2Z" fill="currentColor"/><path d="M8.5 6c1 0 2 .4 2.7 1.1l1.4-1.4A6 6 0 0 0 8.5 4 6 6 0 0 0 4.4 5.7L5.8 7A3.8 3.8 0 0 1 8.5 6Z" fill="currentColor"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/></svg>
+          <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="currentColor"/><rect x="23.5" y="4.5" width="1.8" height="4" rx="1" fill="currentColor" opacity=".6"/></svg>
+        </div>
+      </div>
+      <!-- dynamic island -->
+      <div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);width:108px;height:31px;background:#05070f;border-radius:18px;z-index:61;pointer-events:none;"></div>
+
+      <!-- SCREENS -->
+      <!-- HOME -->
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:118px;">
+          <!-- header -->
+          <div style="padding:62px 22px 16px;background:radial-gradient(120% 100% at 50% 0,#10306e,#0a2bb0 60%,#0a4dff);border-radius:0 0 30px 30px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+              <div onClick="{{ openCity }}" style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="11" r="2.4" stroke="#fff" stroke-width="1.7"/></svg>
+                <div><div style="font-size:10px;color:rgba(255,255,255,.66);font-weight:600;line-height:1;">LOCATION</div><div style="display:flex;align-items:center;gap:4px;font-size:15px;font-weight:800;color:#fff;">{{ city }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              </div>
+              <div onClick="{{ goNotif }}" style="position:relative;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" stroke="#fff" stroke-width="1.7"/></svg>
+                <div style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#00ff9d;border:2px solid #0a2bb0;"></div>
+              </div>
+            </div>
+            <div style="font-family:Newsreader,serif;font-size:25px;font-weight:500;color:#fff;line-height:1.15;margin-bottom:14px;">Find a home worth<br><span style="font-style:italic;">launching</span> into.</div>
+            <div onClick="{{ goExplore }}" style="display:flex;align-items:center;gap:11px;height:54px;border-radius:16px;background:rgba(255,255,255,.96);padding:0 16px;cursor:pointer;box-shadow:0 16px 34px -14px rgba(0,0,0,.5);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#9aa0b2" stroke-width="1.8"/><path d="m20 20-3.2-3.2" stroke="#9aa0b2" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span style="flex:1;font-size:14px;color:#9aa0b2;font-weight:500;">Search projects, builders, areas…</span>
+              <div style="width:34px;height:34px;border-radius:10px;background:#0a4dff;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 6h14M8 12h8m-5 6h2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+            </div>
+          </div>
+
+          <!-- quick stats -->
+          <div class="nos" style="display:flex;gap:9px;overflow-x:auto;padding:16px 22px 4px;">
+            <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:30px;background:rgba(0,182,122,.1);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#00b67a" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.6" stroke="#00b67a" stroke-width="2" stroke-linecap="round"/></svg><span style="font-size:12px;font-weight:700;color:#0b8a5c;">12.4k RERA-verified</span></div>
+            <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:30px;background:rgba(10,77,255,.08);"><span style="font-size:12px;font-weight:700;color:#0a4dff;">0% brokerage</span></div>
+            <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:30px;background:#f1f3f8;"><span style="font-size:12px;font-weight:700;color:#6b7180;">320+ builders</span></div>
+          </div>
+
+          <!-- featured offer -->
+          <div style="margin:14px 22px 4px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0b0f17,#1a2540);padding:18px 18px;">
+            <div style="position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,122,.4),transparent 70%);"></div>
+            <div style="position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);animation:sweep 4.5s ease-in-out infinite;"></div>
+            <div style="position:relative;display:flex;align-items:center;justify-content:space-between;">
+              <div><div style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:rgba(0,182,122,.2);font-size:10px;font-weight:800;color:#00ff9d;letter-spacing:.4px;margin-bottom:9px;">LAUNCH WEEK OFFER</div><div style="font-family:Newsreader,serif;font-size:21px;color:#fff;font-weight:500;line-height:1.1;">Save up to ₹4 Lakh<br>on token booking</div><div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:6px;">On select new launches · ends soon</div></div>
+            </div>
+          </div>
+
+          <!-- new launches -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 22px 12px;">
+            <div><div style="font-family:Newsreader,serif;font-size:20px;font-weight:500;color:#0b0f17;">New launches</div><div style="font-size:12px;color:#9aa0b2;margin-top:1px;">Fresh inventory, best prices</div></div>
+            <div onClick="{{ goExplore }}" style="font-size:12.5px;font-weight:700;color:#0a4dff;cursor:pointer;">See all</div>
+          </div>
+          <div class="nos" style="display:flex;gap:14px;overflow-x:auto;padding:0 22px 6px;scroll-snap-type:x mandatory;">
+            <sc-for list="{{ newLaunches }}" as="p" hint-placeholder-count="3">
+              <div onClick="{{ p.open }}" style="flex-shrink:0;width:262px;scroll-snap-align:start;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #eef0f5;box-shadow:0 18px 40px -22px rgba(10,30,80,.35);cursor:pointer;">
+                <div style="position:relative;height:172px;background:{{ p.grad }};">
+                  <div style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);"><svg width="12" height="12" viewBox="0 0 24 24" fill="#00b67a"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg><span style="font-size:10px;font-weight:800;color:#0b8a5c;">RERA Verified</span></div>
+                  <div onClick="{{ p.save }}" style="position:absolute;top:11px;right:11px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="{{ p.heartFill }}"><path d="M12 20s-7-4.6-9.3-9C1 7.7 3 4.5 6.3 4.5c2 0 3.4 1.2 4.2 2.4l1.5 2 1.5-2c.8-1.2 2.2-2.4 4.2-2.4 3.3 0 5.3 3.2 3.6 6.5C19 15.4 12 20 12 20Z" stroke="{{ p.heartStroke }}" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+                  <div style="position:absolute;bottom:11px;left:12px;padding:5px 10px;border-radius:9px;background:rgba(11,15,23,.62);backdrop-filter:blur(6px);font-size:11px;font-weight:800;color:#fff;">{{ p.priceLabel }}<span style="font-weight:500;opacity:.7;"> onward</span></div>
+                </div>
+                <div style="padding:13px 14px 15px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15px;font-weight:800;color:#0b0f17;">{{ p.name }}</div><div style="display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#0b0f17;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#ffb020"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg>{{ p.rating }}</div></div>
+                  <div style="display:flex;align-items:center;gap:5px;font-size:12px;color:#9aa0b2;margin-top:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" stroke="#9aa0b2" stroke-width="1.7"/></svg>{{ p.area }}, {{ p.city }}</div>
+                  <div style="display:flex;gap:6px;margin-top:11px;"><div style="padding:4px 9px;border-radius:8px;background:#f1f3f8;font-size:10.5px;font-weight:700;color:#4a5468;">{{ p.bhk }}</div><div style="padding:4px 9px;border-radius:8px;background:rgba(10,77,255,.07);font-size:10.5px;font-weight:700;color:#0a4dff;">{{ p.roi }}% ROI</div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- category chips row: ready/under -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 22px 12px;"><div style="font-family:Newsreader,serif;font-size:20px;font-weight:500;color:#0b0f17;">Ready to move</div><div onClick="{{ goExplore }}" style="font-size:12.5px;font-weight:700;color:#0a4dff;cursor:pointer;">See all</div></div>
+          <div style="padding:0 22px;display:flex;flex-direction:column;gap:13px;">
+            <sc-for list="{{ ready }}" as="p" hint-placeholder-count="2">
+              <div onClick="{{ p.open }}" style="display:flex;gap:13px;padding:11px;border-radius:20px;background:#fff;border:1px solid #eef0f5;box-shadow:0 14px 34px -24px rgba(10,30,80,.4);cursor:pointer;">
+                <div style="position:relative;width:104px;height:104px;border-radius:15px;flex-shrink:0;background:{{ p.grad }};"><div style="position:absolute;bottom:7px;left:7px;padding:3px 7px;border-radius:7px;background:rgba(0,182,122,.92);font-size:9px;font-weight:800;color:#fff;">Ready</div></div>
+                <div style="flex:1;min-width:0;padding:3px 4px 3px 0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15px;font-weight:800;color:#0b0f17;">{{ p.name }}</div><svg width="17" height="17" viewBox="0 0 24 24" fill="{{ p.heartFill }}"><path d="M12 20s-7-4.6-9.3-9C1 7.7 3 4.5 6.3 4.5c2 0 3.4 1.2 4.2 2.4l1.5 2 1.5-2c.8-1.2 2.2-2.4 4.2-2.4 3.3 0 5.3 3.2 3.6 6.5C19 15.4 12 20 12 20Z" stroke="{{ p.heartStroke }}" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+                  <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#9aa0b2;margin-top:3px;">{{ p.area }}, {{ p.city }}</div>
+                  <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#0b8a5c;font-weight:700;margin-top:6px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#00b67a"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg>{{ p.builder }}</div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;"><div style="font-size:15px;font-weight:800;color:#0b0f17;">{{ p.priceLabel }}</div><div style="font-size:11px;font-weight:700;color:#0a4dff;">{{ p.bhk }}</div></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- investment hotspots -->
+          <div style="margin:24px 22px 0;padding:18px;border-radius:22px;background:linear-gradient(135deg,#04130d,#0b3d2e);position:relative;overflow:hidden;">
+            <div style="position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,122,.45),transparent 70%);"></div>
+            <div style="position:relative;display:flex;align-items:center;gap:8px;margin-bottom:14px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 7-8" stroke="#00ff9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h4v4" stroke="#00ff9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="font-family:Newsreader,serif;font-size:19px;font-weight:500;color:#fff;">Investment hotspots</div></div>
+            <div class="nos" style="display:flex;gap:11px;overflow-x:auto;">
+              <sc-for list="{{ hotspots }}" as="p" hint-placeholder-count="3">
+                <div onClick="{{ p.open }}" style="flex-shrink:0;width:148px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:12px;cursor:pointer;">
+                  <div style="height:72px;border-radius:11px;background:{{ p.grad }};margin-bottom:10px;"></div>
+                  <div style="font-size:13px;font-weight:800;color:#fff;">{{ p.name }}</div>
+                  <div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;">{{ p.area }}</div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;"><span style="font-size:11px;color:rgba(255,255,255,.6);">Est. ROI</span><span style="font-size:14px;font-weight:800;color:#00ff9d;">{{ p.roi }}%</span></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- under construction -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 22px 12px;"><div style="font-family:Newsreader,serif;font-size:20px;font-weight:500;color:#0b0f17;">Under construction</div><div onClick="{{ goExplore }}" style="font-size:12.5px;font-weight:700;color:#0a4dff;cursor:pointer;">See all</div></div>
+          <div style="padding:0 22px;display:flex;flex-direction:column;gap:13px;">
+            <sc-for list="{{ underC }}" as="p" hint-placeholder-count="2">
+              <div onClick="{{ p.open }}" style="padding:13px;border-radius:20px;background:#fff;border:1px solid #eef0f5;box-shadow:0 14px 34px -24px rgba(10,30,80,.4);cursor:pointer;">
+                <div style="display:flex;gap:13px;">
+                  <div style="width:60px;height:60px;border-radius:14px;flex-shrink:0;background:{{ p.grad }};"></div>
+                  <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15px;font-weight:800;color:#0b0f17;">{{ p.name }}</div><div style="font-size:14px;font-weight:800;color:#0b0f17;">{{ p.priceLabel }}</div></div><div style="font-size:11.5px;color:#9aa0b2;margin-top:3px;">{{ p.area }}, {{ p.city }} · Possession {{ p.possession }}</div>
+                    <div style="display:flex;align-items:center;gap:9px;margin-top:11px;"><div style="flex:1;height:7px;border-radius:5px;background:#eef0f5;overflow:hidden;"><div style="height:100%;border-radius:5px;background:linear-gradient(90deg,#0a4dff,#00b67a);width:{{ p.progPct }};"></div></div><span style="font-size:11px;font-weight:800;color:#0a4dff;">{{ p.progress }}%</span></div>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="text-align:center;padding:28px 22px 10px;font-size:11px;color:#c2c7d2;font-weight:600;letter-spacing:.3px;">All projects verified against the RERA registry</div>
+        </div>
+      </sc-if>
+
+      <!-- city sheet -->
+      <sc-if value="{{ cityOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;z-index:78;background:rgba(7,10,22,.5);backdrop-filter:blur(6px);animation:scrIn .25s ease;" onClick="{{ closeCity }}">
+          <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:20px 18px 30px;" onClick="{{ stop }}">
+            <div style="width:42px;height:5px;border-radius:3px;background:#e3e6ee;margin:0 auto 16px;"></div>
+            <div style="font-family:Newsreader,serif;font-size:21px;font-weight:500;color:#0b0f17;margin-bottom:14px;">Choose city</div>
+            <sc-for list="{{ cityList }}" as="c" hint-placeholder-count="5">
+              <div onClick="{{ c.pick }}" style="display:flex;align-items:center;justify-content:space-between;padding:14px 14px;border-radius:14px;margin-bottom:7px;background:{{ c.bg }};cursor:pointer;">
+                <div style="display:flex;align-items:center;gap:11px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" stroke="{{ c.ic }}" stroke-width="1.7"/><circle cx="12" cy="11" r="2.4" stroke="{{ c.ic }}" stroke-width="1.7"/></svg><span style="font-size:14.5px;font-weight:700;color:{{ c.tc }};">{{ c.name }}</span></div>
+                <sc-if value="{{ c.sel }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#0a4dff"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+<!-- EXPLORE -->
+      <sc-if value="{{ isExplore }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:118px;">
+          <div style="position:sticky;top:0;z-index:8;background:rgba(251,251,253,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:58px 20px 12px;border-bottom:1px solid rgba(11,30,80,.05);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:13px;">
+              <div style="flex:1;display:flex;align-items:center;gap:9px;height:48px;border-radius:14px;background:#fff;border:1.5px solid #e6e9f0;padding:0 14px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#9aa0b2" stroke-width="1.8"/><path d="m20 20-3.2-3.2" stroke="#9aa0b2" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span style="font-size:13.5px;color:#9aa0b2;">Area, project or builder</span>
+              </div>
+              <div onClick="{{ toggleMap }}" style="display:flex;align-items:center;gap:6px;height:48px;padding:0 15px;border-radius:14px;background:#0b0f17;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Zm0 0v13m6-10.5v13" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>{{ mapLabel }}
+              </div>
+            </div>
+            <div class="nos" style="display:flex;gap:8px;overflow-x:auto;">
+              <sc-for list="{{ statusChips }}" as="c" hint-placeholder-count="4">
+                <div onClick="{{ c.set }}" style="flex-shrink:0;padding:8px 14px;border-radius:30px;font-size:12.5px;font-weight:700;cursor:pointer;background:{{ c.bg }};color:{{ c.tc }};border:1px solid {{ c.bd }};">{{ c.f }}</div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- filter pills -->
+          <div class="nos" style="display:flex;gap:8px;overflow-x:auto;padding:14px 20px 4px;">
+            <div style="flex-shrink:0;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;background:rgba(10,77,255,.07);border:1px solid rgba(10,77,255,.14);font-size:12px;font-weight:700;color:#0a4dff;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="#0a4dff" stroke-width="2" stroke-linecap="round"/></svg>Filters</div>
+            <sc-for list="{{ filterPills }}" as="f" hint-placeholder-count="4">
+              <div style="flex-shrink:0;display:flex;align-items:center;gap:5px;padding:8px 13px;border-radius:12px;background:#fff;border:1px solid #e6e9f0;font-size:12px;font-weight:600;color:#4a5468;">{{ f.k }} <span style="color:#0b0f17;font-weight:800;">{{ f.v }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="#9aa0b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </sc-for>
+          </div>
+
+          <!-- map mode -->
+          <sc-if value="{{ exploreMap }}" hint-placeholder-val="{{ false }}">
+            <div style="margin:14px 20px 0;height:420px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(135deg,#dce7f5,#eef2f8);border:1px solid #e6e9f0;">
+              <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(10,77,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,77,255,.06) 1px,transparent 1px);background-size:40px 40px;"></div>
+              <div style="position:absolute;top:34%;left:10%;right:30%;height:14px;background:rgba(0,182,122,.25);border-radius:8px;transform:rotate(-8deg);"></div>
+              <div style="position:absolute;top:60%;left:30%;right:8%;height:11px;background:rgba(10,77,255,.16);border-radius:8px;transform:rotate(6deg);"></div>
+              <sc-for list="{{ mapPins }}" as="p" hint-placeholder-count="5">
+                <div onClick="{{ p.open }}" style="position:absolute;top:{{ p.top }};left:{{ p.left }};transform:translate(-50%,-100%);cursor:pointer;">
+                  <div style="padding:5px 10px;border-radius:20px;background:#0b0f17;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);">{{ p.label }}</div>
+                  <div style="width:10px;height:10px;background:#0b0f17;transform:rotate(45deg);margin:-5px auto 0;"></div>
+                </div>
+              </sc-for>
+              <div style="position:absolute;bottom:14px;left:14px;right:14px;display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:15px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);"><div style="width:7px;height:7px;border-radius:50%;background:#00b67a;"></div><span style="font-size:12px;font-weight:700;color:#0b0f17;">{{ exploreCount }} verified projects in view</span></div>
+            </div>
+          </sc-if>
+
+          <!-- grid -->
+          <sc-if value="{{ mapNotMap }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">{{ exploreCount }} projects</div><div style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#6b7180;">Sort: Relevance<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="#6b7180" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+            <div style="padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:13px;">
+              <sc-for list="{{ exploreList }}" as="p" hint-placeholder-count="6">
+                <div onClick="{{ p.open }}" style="border-radius:18px;overflow:hidden;background:#fff;border:1px solid #eef0f5;box-shadow:0 14px 32px -24px rgba(10,30,80,.4);cursor:pointer;">
+                  <div style="position:relative;height:118px;background:{{ p.grad }};">
+                    <div onClick="{{ p.save }}" style="position:absolute;top:8px;right:8px;width:27px;height:27px;border-radius:8px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="{{ p.heartFill }}"><path d="M12 20s-7-4.6-9.3-9C1 7.7 3 4.5 6.3 4.5c2 0 3.4 1.2 4.2 2.4l1.5 2 1.5-2c.8-1.2 2.2-2.4 4.2-2.4 3.3 0 5.3 3.2 3.6 6.5C19 15.4 12 20 12 20Z" stroke="{{ p.heartStroke }}" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                    <div style="position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:3px;padding:3px 7px;border-radius:14px;background:rgba(255,255,255,.92);"><svg width="10" height="10" viewBox="0 0 24 24" fill="#00b67a"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg><span style="font-size:8.5px;font-weight:800;color:#0b8a5c;">RERA</span></div>
+                  </div>
+                  <div style="padding:10px 11px 12px;">
+                    <div style="font-size:13px;font-weight:800;color:#0b0f17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ p.name }}</div>
+                    <div style="font-size:10.5px;color:#9aa0b2;margin-top:2px;">{{ p.area }}</div>
+                    <div style="font-size:13.5px;font-weight:800;color:#0b0f17;margin-top:7px;">{{ p.priceLabel }}</div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;"><span style="font-size:10px;font-weight:700;color:#0a4dff;">{{ p.bhk }}</span><span style="font-size:10px;font-weight:700;color:#0b8a5c;">{{ p.roi }}% ROI</span></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+<!-- PROPERTY DETAIL -->
+      <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:96px;">
+          <!-- carousel -->
+          <div style="position:relative;height:368px;background:{{ detailBg }};">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,transparent 26%,transparent 60%,rgba(0,0,0,.34) 100%);"></div>
+            <div style="position:absolute;top:56px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;">
+              <div onClick="{{ goExplore }}" style="width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="#0b0f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div style="display:flex;gap:9px;">
+                <div onClick="{{ detailSave }}" style="width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{ detailHeartFill }}"><path d="M12 20s-7-4.6-9.3-9C1 7.7 3 4.5 6.3 4.5c2 0 3.4 1.2 4.2 2.4l1.5 2 1.5-2c.8-1.2 2.2-2.4 4.2-2.4 3.3 0 5.3 3.2 3.6 6.5C19 15.4 12 20 12 20Z" stroke="{{ detailHeartStroke }}" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div style="width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" stroke="#0b0f17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:62px;left:18px;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);white-space:nowrap;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#00b67a" style="flex-shrink:0;"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg><span style="font-size:11px;font-weight:800;color:#0b8a5c;">RERA Verified Project</span></div>
+            <div style="position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:6px;">
+              <sc-for list="{{ detailDots }}" as="d" hint-placeholder-count="4"><div style="height:6px;border-radius:4px;transition:all .3s;width:{{ d.w }};background:{{ d.c }};"></div></sc-for>
+            </div>
+            <div class="nos" style="position:absolute;bottom:0;left:0;right:0;height:1px;"></div>
+          </div>
+          <!-- thumb strip -->
+          <div class="nos" style="display:flex;gap:9px;overflow-x:auto;padding:14px 18px 4px;margin-top:-2px;">
+            <sc-for list="{{ detailImgList }}" as="t" hint-placeholder-count="4">
+              <div onClick="{{ t.set }}" style="flex-shrink:0;width:62px;height:52px;border-radius:11px;background:{{ detailBg }};border:2px solid {{ t.bd }};cursor:pointer;opacity:{{ t.op }};"></div>
+            </sc-for>
+          </div>
+
+          <!-- title block -->
+          <div style="padding:18px 20px 8px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div><div style="font-family:Newsreader,serif;font-size:27px;font-weight:500;color:#0b0f17;line-height:1.1;">{{ detail.name }}</div><div style="display:flex;align-items:center;gap:5px;font-size:13px;color:#6b7180;margin-top:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" stroke="#9aa0b2" stroke-width="1.7"/><circle cx="12" cy="11" r="2.4" stroke="#9aa0b2" stroke-width="1.7"/></svg>{{ detail.area }}, {{ detail.city }}</div></div>
+              <div style="display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:11px;background:#0b0f17;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ffb020"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg><span style="font-size:13px;font-weight:800;color:#fff;">{{ detail.rating }}</span></div>
+            </div>
+            <div style="display:flex;gap:7px;margin-top:13px;">
+              <div style="padding:6px 11px;border-radius:10px;font-size:11.5px;font-weight:800;color:{{ detailStatusColor }};background:{{ detailStatusBg }};">{{ detail.status }}</div>
+              <div style="padding:6px 11px;border-radius:10px;font-size:11.5px;font-weight:700;color:#4a5468;background:#f1f3f8;">{{ detail.bhk }}</div>
+              <div style="padding:6px 11px;border-radius:10px;font-size:11.5px;font-weight:800;color:#0b8a5c;background:rgba(0,182,122,.1);">{{ detail.roi }}% est. ROI</div>
+            </div>
+          </div>
+
+          <!-- price + emi card -->
+          <div style="margin:12px 20px 0;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#0b0f17,#16213e);position:relative;overflow:hidden;">
+            <div style="position:absolute;top:-20px;right:-10px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(10,77,255,.4),transparent 70%);"></div>
+            <div style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;">
+              <div><div style="font-size:11px;color:rgba(255,255,255,.6);font-weight:600;margin-bottom:3px;">Starting price</div><div style="font-size:26px;font-weight:800;color:#fff;letter-spacing:-.5px;">{{ detail.priceLabel }}</div><div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;">Direct builder price · 0% brokerage</div></div>
+              <div onClick="{{ openLoan }}" style="text-align:right;cursor:pointer;"><div style="font-size:11px;color:rgba(255,255,255,.6);">EMI from</div><div style="font-size:16px;font-weight:800;color:#00ff9d;">{{ detailEmi }}<span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.6);">/mo</span></div><div style="font-size:10px;color:#0a4dff;font-weight:700;text-decoration:underline;">Check eligibility</div></div>
+            </div>
+          </div>
+
+          <!-- tabs -->
+          <div class="nos" style="display:flex;gap:22px;overflow-x:auto;padding:20px 20px 0;border-bottom:1px solid #eef0f5;margin-top:8px;">
+            <sc-for list="{{ detailTabs }}" as="t" hint-placeholder-count="4"><div onClick="{{ t.set }}" style="flex-shrink:0;padding-bottom:11px;font-size:13.5px;font-weight:700;cursor:pointer;color:{{ t.c }};border-bottom:2.5px solid {{ t.bd }};">{{ t.label }}</div></sc-for>
+          </div>
+
+          <!-- OVERVIEW tab -->
+          <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:18px 20px 4px;">
+              <div style="font-size:14px;line-height:1.6;color:#4a5468;">{{ detail.name }} by {{ detail.builder }} is a {{ detail.status }} development in {{ detail.area }}, offering {{ detail.bhk }} residences with resort-grade amenities and excellent connectivity. Possession by <strong style="color:#0b0f17;">{{ detail.possession }}</strong>.</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px;">
+                <div style="padding:13px 14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;"><div style="font-size:11px;color:#9aa0b2;font-weight:600;">Possession</div><div style="font-size:15px;font-weight:800;color:#0b0f17;margin-top:3px;">{{ detail.possession }}</div></div>
+                <div style="padding:13px 14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;"><div style="font-size:11px;color:#9aa0b2;font-weight:600;">Configurations</div><div style="font-size:15px;font-weight:800;color:#0b0f17;margin-top:3px;">{{ detail.bhk }}</div></div>
+                <div style="padding:13px 14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;"><div style="font-size:11px;color:#9aa0b2;font-weight:600;">RERA ID</div><div style="font-size:13px;font-weight:800;color:#0b0f17;margin-top:3px;">{{ detail.rera }}</div></div>
+                <div style="padding:13px 14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;"><div style="font-size:11px;color:#9aa0b2;font-weight:600;">Reviews</div><div style="font-size:15px;font-weight:800;color:#0b0f17;margin-top:3px;">{{ detail.reviews }} verified</div></div>
+              </div>
+
+              <!-- builder card -->
+              <div style="font-size:13px;font-weight:800;color:#0b0f17;margin:22px 0 11px;">Builder details</div>
+              <div onClick="{{ goBuilder }}" style="display:flex;align-items:center;gap:13px;padding:14px;border-radius:18px;background:#fff;border:1px solid #eef0f5;cursor:pointer;">
+                <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(155deg,#0a2540,#3b6fd4);flex-shrink:0;"></div>
+                <div style="flex:1;"><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:14.5px;font-weight:800;color:#0b0f17;">{{ detail.builder }}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="#0a4dff"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg></div><div style="font-size:11.5px;color:#9aa0b2;margin-top:2px;">Verified builder · 18 projects · ★ 4.7</div></div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="#9aa0b2" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+
+              <!-- trust badges -->
+              <div style="display:flex;gap:10px;margin-top:14px;">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:15px;background:rgba(0,182,122,.07);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#00b67a" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.6" stroke="#00b67a" stroke-width="1.9" stroke-linecap="round"/></svg><span style="font-size:10.5px;font-weight:700;color:#0b8a5c;text-align:center;">RERA<br>Verified</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:15px;background:rgba(10,77,255,.06);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V8l7-5 7 5v13" stroke="#0a4dff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="#0a4dff" stroke-width="1.6"/></svg><span style="font-size:10.5px;font-weight:700;color:#0a4dff;text-align:center;">Clear<br>Title</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:15px;background:rgba(108,71,182,.06);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 12H6L5 8Z" stroke="#6c47b6" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="#6c47b6" stroke-width="1.6"/></svg><span style="font-size:10.5px;font-weight:700;color:#6c47b6;text-align:center;">Bank<br>Approved</span></div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- FLOOR PLANS tab -->
+          <sc-if value="{{ tabPlans }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:18px 20px 4px;">
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ floorPlans }}" as="f" hint-placeholder-count="3">
+                  <div style="display:flex;gap:14px;padding:13px;border-radius:18px;background:#fff;border:1px solid #eef0f5;align-items:center;">
+                    <div style="width:74px;height:74px;border-radius:13px;background:#f1f3f8;flex-shrink:0;display:flex;align-items:center;justify-content:center;"><svg width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="2" stroke="#9aa0b2" stroke-width="1.6"/><path d="M6 22h18M24 6v36M24 30h18" stroke="#9aa0b2" stroke-width="1.6"/></svg></div>
+                    <div style="flex:1;"><div style="font-size:15px;font-weight:800;color:#0b0f17;">{{ f.t }}</div><div style="font-size:12px;color:#9aa0b2;margin-top:2px;">{{ f.a }} carpet area</div><div style="font-size:15px;font-weight:800;color:#0a4dff;margin-top:8px;">{{ f.p }}</div></div>
+                    <div onClick="{{ openUnit }}" style="padding:8px 13px;border-radius:11px;background:#0b0f17;color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;">View units</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div onClick="{{ openUnit }}" style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:15px;border:1.5px dashed #c9d0e0;font-size:13px;font-weight:800;color:#0a4dff;cursor:pointer;">View interactive availability →</div>
+            </div>
+          </sc-if>
+
+          <!-- AMENITIES tab -->
+          <sc-if value="{{ tabAmenities }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:18px 20px 4px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;">
+                <sc-for list="{{ detailAmenIcons }}" as="a" hint-placeholder-count="8">
+                  <div style="display:flex;align-items:center;gap:10px;padding:13px 13px;border-radius:14px;background:#fff;border:1px solid #eef0f5;"><div style="width:30px;height:30px;border-radius:9px;flex-shrink:0;background:{{ a.bgc }};display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:50%;background:{{ a.ic }};"></div></div><span style="font-size:12.5px;font-weight:700;color:#1a1f2e;">{{ a.a }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- LOCATION tab -->
+          <sc-if value="{{ tabLocation }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:18px 20px 4px;">
+              <div style="height:200px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#dce7f5,#eef2f8);border:1px solid #e6e9f0;">
+                <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(10,77,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,77,255,.06) 1px,transparent 1px);background-size:34px 34px;"></div>
+                <div style="position:absolute;top:30%;left:8%;right:34%;height:12px;background:rgba(0,182,122,.25);border-radius:8px;transform:rotate(-6deg);"></div>
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);"><div style="width:34px;height:34px;border-radius:50% 50% 50% 0;background:#0a4dff;transform:rotate(-45deg);box-shadow:0 10px 22px -6px rgba(10,77,255,.6);display:flex;align-items:center;justify-content:center;"><div style="width:10px;height:10px;border-radius:50%;background:#fff;transform:rotate(45deg);"></div></div></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:13px;background:#fff;border:1px solid #eef0f5;"><span style="font-size:12.5px;color:#4a5468;font-weight:600;">Metro station</span><span style="font-size:12.5px;font-weight:800;color:#0b0f17;">1.2 km</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:13px;background:#fff;border:1px solid #eef0f5;"><span style="font-size:12.5px;color:#4a5468;font-weight:600;">International school</span><span style="font-size:12.5px;font-weight:800;color:#0b0f17;">2.8 km</span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:13px;background:#fff;border:1px solid #eef0f5;"><span style="font-size:12.5px;color:#4a5468;font-weight:600;">Tech park</span><span style="font-size:12.5px;font-weight:800;color:#0b0f17;">4.5 km</span></div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- construction tracker (always) -->
+          <div style="padding:22px 20px 4px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">Construction progress</div><div onClick="{{ openConstruction }}" style="font-size:12px;font-weight:700;color:#0a4dff;cursor:pointer;">Live updates →</div></div>
+            <div style="padding:16px;border-radius:18px;background:#fff;border:1px solid #eef0f5;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;"><span style="font-size:24px;font-weight:800;color:#0b0f17;">{{ detail.progress }}%</span><span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0b8a5c;background:rgba(0,182,122,.1);padding:4px 10px;border-radius:20px;"><div style="width:6px;height:6px;border-radius:50%;background:#00b67a;"></div>On schedule</span></div>
+              <div style="height:9px;border-radius:6px;background:#eef0f5;overflow:hidden;"><div style="height:100%;border-radius:6px;background:linear-gradient(90deg,#0a4dff,#00b67a);width:{{ detail.progPct }};"></div></div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;"><span style="font-size:11px;color:#9aa0b2;font-weight:600;">Structure complete</span><span style="font-size:11px;color:#9aa0b2;font-weight:600;">Possession {{ detail.possession }}</span></div>
+            </div>
+          </div>
+
+          <!-- documents -->
+          <div style="padding:18px 20px 4px;">
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;cursor:pointer;"><div style="width:38px;height:38px;border-radius:11px;background:rgba(224,138,43,.1);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M14 3v5h5M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z" stroke="#e08a2b" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">Project brochure</div><div style="font-size:11px;color:#9aa0b2;">PDF · 8.2 MB</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke="#0a4dff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;cursor:pointer;"><div style="width:38px;height:38px;border-radius:11px;background:rgba(0,182,122,.1);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#00b67a" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.6" stroke="#00b67a" stroke-width="1.9" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">RERA certificate</div><div style="font-size:11px;color:#0b8a5c;font-weight:600;">Verified · {{ detail.rera }}</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#0a4dff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- sticky CTA -->
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:50;padding:12px 18px 26px;background:linear-gradient(to top,rgba(251,251,253,.98) 62%,rgba(251,251,253,0));">
+          <div style="display:flex;gap:11px;">
+            <div onClick="{{ openVisit }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:54px;border-radius:16px;background:#fff;border:1.5px solid #0a4dff;color:#0a4dff;font-size:14px;font-weight:800;cursor:pointer;" style-active="transform:scale(.98);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="#0a4dff" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#0a4dff" stroke-width="1.7" stroke-linecap="round"/></svg>Site Visit</div>
+            <div onClick="{{ openUnit }}" style="flex:1.3;display:flex;align-items:center;justify-content:center;gap:7px;height:54px;border-radius:16px;background:#0a4dff;color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 16px 32px -12px rgba(10,77,255,.6);" style-active="transform:scale(.98);">Reserve Flat<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+      </sc-if>
+
+<!-- UNIT SELECTION -->
+      <sc-if value="{{ isUnit }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:120px;">
+          <div style="position:sticky;top:0;z-index:8;background:rgba(251,251,253,.9);backdrop-filter:blur(16px);padding:56px 20px 14px;display:flex;align-items:center;gap:13px;border-bottom:1px solid rgba(11,30,80,.05);">
+            <div onClick="{{ openDetailBack }}" style="width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e6e9f0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="#0b0f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div style="font-family:Newsreader,serif;font-size:19px;font-weight:500;color:#0b0f17;">Select your unit</div><div style="font-size:11.5px;color:#9aa0b2;">{{ detail.name }} · Tower A</div></div>
+          </div>
+
+          <!-- legend -->
+          <div style="display:flex;gap:16px;padding:16px 22px 8px;">
+            <div style="display:flex;align-items:center;gap:6px;"><div style="width:13px;height:13px;border-radius:4px;background:#fff;border:1.5px solid #00b67a;"></div><span style="font-size:11px;font-weight:700;color:#4a5468;">Available</span></div>
+            <div style="display:flex;align-items:center;gap:6px;"><div style="width:13px;height:13px;border-radius:4px;background:#e08a2b;"></div><span style="font-size:11px;font-weight:700;color:#4a5468;">Reserved</span></div>
+            <div style="display:flex;align-items:center;gap:6px;"><div style="width:13px;height:13px;border-radius:4px;background:#d6dae4;"></div><span style="font-size:11px;font-weight:700;color:#4a5468;">Booked</span></div>
+          </div>
+
+          <!-- floor grid -->
+          <div style="padding:8px 16px 4px;">
+            <div style="border-radius:18px;background:#fff;border:1px solid #eef0f5;padding:14px 12px;">
+              <div style="display:flex;justify-content:space-between;padding:0 4px 10px;"><span style="font-size:10px;font-weight:800;color:#9aa0b2;letter-spacing:.5px;">FLOOR</span><div style="display:flex;gap:22px;padding-right:6px;"><span style="font-size:10px;font-weight:800;color:#9aa0b2;">A</span><span style="font-size:10px;font-weight:800;color:#9aa0b2;">B</span><span style="font-size:10px;font-weight:800;color:#9aa0b2;">C</span><span style="font-size:10px;font-weight:800;color:#9aa0b2;">D</span></div></div>
+              <sc-for list="{{ unitRows }}" as="row" hint-placeholder-count="14">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+                  <span style="width:22px;font-size:11px;font-weight:800;color:#6b7180;text-align:center;">{{ row.f }}</span>
+                  <div style="flex:1;display:flex;gap:7px;">
+                    <sc-for list="{{ row.cols }}" as="u" hint-placeholder-count="4">
+                      <div onClick="{{ u.tap }}" style="flex:1;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;cursor:{{ u.cur }};background:{{ u.bg }};color:{{ u.fg }};border:{{ u.bd }};transition:transform .1s;">{{ u.col }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- selected detail -->
+          <sc-if value="{{ hasUnit }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:16px 20px 4px;animation:fadeUp .3s ease;">
+              <div style="padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#0b0f17,#16213e);position:relative;overflow:hidden;">
+                <div style="position:absolute;top:-20px;right:-10px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,122,.35),transparent 70%);"></div>
+                <div style="position:relative;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;"><div><div style="font-size:11px;color:rgba(255,255,255,.6);">Unit selected</div><div style="font-size:19px;font-weight:800;color:#fff;">{{ unitName }}</div></div><div style="padding:5px 11px;border-radius:20px;background:rgba(0,182,122,.2);font-size:10.5px;font-weight:800;color:#00ff9d;">Available</div></div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <sc-for list="{{ breakdown }}" as="b" hint-placeholder-count="5"><div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:12px;color:rgba(255,255,255,.62);">{{ b.k }}</span><span style="font-size:12.5px;font-weight:700;color:#fff;">{{ b.v }}</span></div></sc-for>
+                  </div>
+                  <div style="height:1px;background:rgba(255,255,255,.12);margin:12px 0;"></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:13px;font-weight:800;color:#fff;">All-inclusive</span><span style="font-size:19px;font-weight:800;color:#fff;">{{ unitTotal }}</span></div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- sticky token CTA -->
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:50;padding:12px 18px 26px;background:linear-gradient(to top,rgba(251,251,253,.98) 62%,rgba(251,251,253,0));">
+          <div onClick="{{ unitProceed }}" style="display:flex;align-items:center;justify-content:space-between;height:56px;border-radius:16px;background:{{ unitCtaBg }};padding:0 8px 0 20px;cursor:pointer;box-shadow:0 16px 32px -12px rgba(10,77,255,.5);">
+            <div><div style="font-size:11px;color:rgba(255,255,255,.7);font-weight:600;">{{ unitCtaSub }}</div><div style="font-size:15px;font-weight:800;color:#fff;">{{ unitCtaLabel }}</div></div>
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- BOOKING FLOW -->
+      <sc-if value="{{ isBooking }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:110px;">
+          <div style="position:sticky;top:0;z-index:8;background:rgba(251,251,253,.92);backdrop-filter:blur(16px);padding:56px 20px 16px;border-bottom:1px solid rgba(11,30,80,.05);">
+            <div style="display:flex;align-items:center;gap:13px;margin-bottom:16px;">
+              <div onClick="{{ bookBack }}" style="width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e6e9f0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="#0b0f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div><div style="font-family:Newsreader,serif;font-size:19px;font-weight:500;color:#0b0f17;">Book your flat</div><div style="font-size:11.5px;color:#9aa0b2;">{{ detail.name }} · {{ bookStepName }}</div></div>
+            </div>
+            <!-- stepper -->
+            <div style="display:flex;align-items:center;">
+              <sc-for list="{{ bookSteps }}" as="st" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;flex:{{ st.flex }};">
+                  <div style="width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:{{ st.bg }};color:{{ st.fg }};border:{{ st.bd }};">{{ st.mark }}</div>
+                  <sc-if value="{{ st.line }}" hint-placeholder-val="{{ true }}"><div style="flex:1;height:2.5px;border-radius:2px;background:{{ st.lineBg }};margin:0 4px;"></div></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="padding:22px 20px 4px;">
+            <!-- step 0: unit summary -->
+            <sc-if value="{{ bs0 }}" hint-placeholder-val="{{ true }}">
+              <div style="animation:fadeUp .3s ease;">
+                <div style="font-family:Newsreader,serif;font-size:22px;font-weight:500;color:#0b0f17;margin-bottom:4px;">Confirm your unit</div>
+                <div style="font-size:13px;color:#9aa0b2;margin-bottom:18px;">Review before you reserve.</div>
+                <div style="display:flex;gap:13px;padding:14px;border-radius:18px;background:#fff;border:1px solid #eef0f5;">
+                  <div style="width:70px;height:70px;border-radius:14px;flex-shrink:0;background:{{ detail.grad }};"></div>
+                  <div style="flex:1;"><div style="font-size:15px;font-weight:800;color:#0b0f17;">{{ detail.name }}</div><div style="font-size:12px;color:#9aa0b2;margin-top:2px;">{{ unitName }} · {{ unitConfig }}</div><div style="font-size:15px;font-weight:800;color:#0a4dff;margin-top:8px;">{{ unitTotal }}</div></div>
+                </div>
+                <div style="margin-top:14px;display:flex;align-items:center;gap:9px;padding:13px 14px;border-radius:14px;background:rgba(0,182,122,.07);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#00b67a" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.6" stroke="#00b67a" stroke-width="1.9" stroke-linecap="round"/></svg><span style="font-size:12px;font-weight:700;color:#0b8a5c;">Price locked for 72 hours after token payment</span></div>
+              </div>
+            </sc-if>
+            <!-- step 1: KYC -->
+            <sc-if value="{{ bs1 }}" hint-placeholder-val="{{ false }}">
+              <div style="animation:fadeUp .3s ease;">
+                <div style="font-family:Newsreader,serif;font-size:22px;font-weight:500;color:#0b0f17;margin-bottom:4px;">KYC verification</div>
+                <div style="font-size:13px;color:#9aa0b2;margin-bottom:18px;">Required by RERA for direct bookings.</div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                  <div><div style="font-size:11px;font-weight:800;color:#6b7180;margin-bottom:7px;">FULL NAME (as per PAN)</div><div style="height:52px;border-radius:14px;border:1.5px solid #e6e9f0;background:#fff;display:flex;align-items:center;padding:0 15px;font-size:14px;font-weight:600;color:#0b0f17;">Rahul Sharma</div></div>
+                  <div><div style="font-size:11px;font-weight:800;color:#6b7180;margin-bottom:7px;">PAN NUMBER</div><div style="height:52px;border-radius:14px;border:1.5px solid #e6e9f0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 15px;"><span style="font-size:14px;font-weight:600;color:#0b0f17;letter-spacing:1px;">ABCPS••••K</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00b67a"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+                  <div><div style="font-size:11px;font-weight:800;color:#6b7180;margin-bottom:7px;">AADHAAR (OTP verified)</div><div style="height:52px;border-radius:14px;border:1.5px solid #00b67a;background:rgba(0,182,122,.05);display:flex;align-items:center;justify-content:space-between;padding:0 15px;"><span style="font-size:14px;font-weight:600;color:#0b0f17;letter-spacing:1px;">XXXX XXXX 4821</span><span style="font-size:11px;font-weight:800;color:#0b8a5c;">Verified</span></div></div>
+                </div>
+              </div>
+            </sc-if>
+            <!-- step 2: documents -->
+            <sc-if value="{{ bs2 }}" hint-placeholder-val="{{ false }}">
+              <div style="animation:fadeUp .3s ease;">
+                <div style="font-family:Newsreader,serif;font-size:22px;font-weight:500;color:#0b0f17;margin-bottom:4px;">Upload documents</div>
+                <div style="font-size:13px;color:#9aa0b2;margin-bottom:18px;">Securely stored & shared only with the builder.</div>
+                <div style="display:flex;flex-direction:column;gap:11px;">
+                  <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;"><div style="width:38px;height:38px;border-radius:11px;background:rgba(0,182,122,.1);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00b67a"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">Address proof</div><div style="font-size:11px;color:#0b8a5c;font-weight:600;">Uploaded · aadhaar.pdf</div></div></div>
+                  <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:15px;background:#fff;border:1px solid #eef0f5;"><div style="width:38px;height:38px;border-radius:11px;background:rgba(0,182,122,.1);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00b67a"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">Income proof</div><div style="font-size:11px;color:#0b8a5c;font-weight:600;">Uploaded · salary-slip.pdf</div></div></div>
+                  <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:15px;background:#fff;border:1.5px dashed #c9d0e0;"><div style="width:38px;height:38px;border-radius:11px;background:#f1f3f8;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="#9aa0b2" stroke-width="2" stroke-linecap="round"/></svg></div><div style="flex:1;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">Bank statement</div><div style="font-size:11px;color:#9aa0b2;">Optional · for loan</div></div><div style="font-size:12px;font-weight:800;color:#0a4dff;">Add</div></div>
+                </div>
+              </div>
+            </sc-if>
+            <!-- step 3: payment -->
+            <sc-if value="{{ bs3 }}" hint-placeholder-val="{{ false }}">
+              <div style="animation:fadeUp .3s ease;">
+                <div style="font-family:Newsreader,serif;font-size:22px;font-weight:500;color:#0b0f17;margin-bottom:4px;">Token payment</div>
+                <div style="font-size:13px;color:#9aa0b2;margin-bottom:18px;">Paid directly to {{ detail.builder }}'s RERA escrow.</div>
+                <div style="padding:18px;border-radius:18px;background:linear-gradient(135deg,#0b0f17,#16213e);text-align:center;margin-bottom:14px;"><div style="font-size:12px;color:rgba(255,255,255,.6);">Token amount</div><div style="font-size:34px;font-weight:800;color:#fff;margin-top:4px;">{{ tokenAmt }}</div><div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;">5% of unit value · refundable per RERA</div></div>
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                  <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:#fff;border:1.5px solid #0a4dff;"><div style="width:34px;height:34px;border-radius:10px;background:rgba(10,77,255,.1);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="#0a4dff" stroke-width="1.7"/><path d="M3 10h18" stroke="#0a4dff" stroke-width="1.7"/></svg></div><span style="flex:1;font-size:13px;font-weight:800;color:#0b0f17;">UPI / Netbanking</span><div style="width:20px;height:20px;border-radius:50%;border:5px solid #0a4dff;"></div></div>
+                  <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:#fff;border:1px solid #eef0f5;"><div style="width:34px;height:34px;border-radius:10px;background:#f1f3f8;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#9aa0b2" stroke-width="1.7"/></svg></div><span style="flex:1;font-size:13px;font-weight:800;color:#0b0f17;">Credit / Debit card</span><div style="width:20px;height:20px;border-radius:50%;border:1.5px solid #d6dae4;"></div></div>
+                </div>
+              </div>
+            </sc-if>
+            <!-- step 4: confirmation -->
+            <sc-if value="{{ bs4 }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align:center;padding:30px 10px;animation:popIn .6s cubic-bezier(.2,.8,.2,1);">
+                <div style="position:relative;width:96px;height:96px;margin:0 auto 22px;"><div style="position:absolute;inset:0;border-radius:50%;background:rgba(0,182,122,.14);animation:ringPulse 2s ease-out infinite;"></div><div style="position:relative;width:96px;height:96px;border-radius:50%;background:linear-gradient(155deg,#00d68a,#00a86b);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px -12px rgba(0,182,122,.6);"><svg width="48" height="48" viewBox="0 0 24 24" fill="none"><path d="m6 12 4 4 8-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+                <div style="font-family:Newsreader,serif;font-size:26px;font-weight:500;color:#0b0f17;">Flat reserved!</div>
+                <div style="font-size:14px;color:#6b7180;margin-top:8px;line-height:1.5;">{{ unitName }} at {{ detail.name }} is reserved in your name. Booking ID <strong style="color:#0b0f17;">#LN-48217</strong></div>
+                <div style="margin-top:22px;padding:16px;border-radius:18px;background:#fff;border:1px solid #eef0f5;text-align:left;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><span style="font-size:12px;color:#9aa0b2;">Token paid</span><span style="font-size:13px;font-weight:800;color:#0b0f17;">{{ tokenAmt }}</span></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><span style="font-size:12px;color:#9aa0b2;">Builder</span><span style="font-size:13px;font-weight:800;color:#0b0f17;">{{ detail.builder }}</span></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:12px;color:#9aa0b2;">Next step</span><span style="font-size:13px;font-weight:800;color:#0a4dff;">Agreement signing</span></div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <!-- booking CTA -->
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:50;padding:12px 18px 26px;background:linear-gradient(to top,rgba(251,251,253,.98) 62%,rgba(251,251,253,0));">
+          <div onClick="{{ bookCta }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:16px;background:{{ bookCtaBg }};color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 16px 32px -12px rgba(10,77,255,.5);" style-active="transform:scale(.98);">{{ bookCtaLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:{{ bookArrowOp }};"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </sc-if>
+
+<!-- SITE VISIT SCHEDULER -->
+      <sc-if value="{{ isVisits }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:120px;">
+          <div style="padding:58px 22px 18px;background:radial-gradient(120% 100% at 50% 0,#10306e,#0a2bb0 70%,#0a4dff);border-radius:0 0 28px 28px;">
+            <div style="font-family:Newsreader,serif;font-size:25px;font-weight:500;color:#fff;">Schedule a site visit</div>
+            <div style="font-size:13px;color:rgba(255,255,255,.72);margin-top:5px;">{{ detail.name }} · {{ detail.area }}, {{ detail.city }}</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#00ff9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:12px;font-weight:600;color:#fff;">Free cab pickup for confirmed visits</span></div>
+          </div>
+
+          <div style="padding:20px 22px 4px;">
+            <div style="font-size:13px;font-weight:800;color:#0b0f17;margin-bottom:13px;">Pick a date · {{ visitMonth }}</div>
+            <div style="background:#fff;border:1px solid #eef0f5;border-radius:20px;padding:16px 14px;">
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px;">
+                <sc-for list="{{ weekLabels }}" as="w" hint-placeholder-count="7"><div style="text-align:center;font-size:10px;font-weight:800;color:#c2c7d2;">{{ w }}</div></sc-for>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">
+                <sc-for list="{{ calDays }}" as="d" hint-placeholder-count="35">
+                  <div onClick="{{ d.set }}" style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:13px;font-weight:700;cursor:{{ d.cur }};background:{{ d.bg }};color:{{ d.fg }};">{{ d.label }}</div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="font-size:13px;font-weight:800;color:#0b0f17;margin:22px 0 13px;">Available time slots</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+              <sc-for list="{{ timeSlots }}" as="t" hint-placeholder-count="6">
+                <div onClick="{{ t.set }}" style="height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};border:{{ t.bd }};">{{ t.t }}</div>
+              </sc-for>
+            </div>
+
+            <div style="font-size:13px;font-weight:800;color:#0b0f17;margin:22px 0 13px;">Your builder representative</div>
+            <div style="display:flex;align-items:center;gap:13px;padding:14px;border-radius:18px;background:#fff;border:1px solid #eef0f5;">
+              <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(155deg,#0a2540,#3b6fd4);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;">PK</div>
+              <div style="flex:1;"><div style="display:flex;align-items:center;gap:5px;"><span style="font-size:14.5px;font-weight:800;color:#0b0f17;">Priya Kulkarni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="#0a4dff"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg></div><div style="font-size:11.5px;color:#9aa0b2;margin-top:2px;">Sales lead · {{ detail.builder }} · ★ 4.9</div></div>
+              <div style="display:flex;gap:8px;"><div style="width:38px;height:38px;border-radius:11px;background:rgba(0,182,122,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="#00b67a" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div style="width:38px;height:38px;border-radius:11px;background:rgba(10,77,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v12H7l-3 3V5Z" stroke="#0a4dff" stroke-width="1.7" stroke-linejoin="round"/></svg></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:50;padding:12px 18px 26px;background:linear-gradient(to top,rgba(251,251,253,.98) 62%,rgba(251,251,253,0));">
+          <div onClick="{{ openDetailBack }}" style="display:flex;align-items:center;justify-content:space-between;height:56px;border-radius:16px;background:#0a4dff;padding:0 8px 0 20px;cursor:pointer;box-shadow:0 16px 32px -12px rgba(10,77,255,.5);" style-active="transform:scale(.98);">
+            <div><div style="font-size:11px;color:rgba(255,255,255,.7);font-weight:600;">{{ visitSummary }}</div><div style="font-size:15px;font-weight:800;color:#fff;">Confirm visit</div></div>
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- COMPARE -->
+      <sc-if value="{{ isCompare }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:118px;">
+          <div style="padding:58px 22px 16px;">
+            <div style="font-family:Newsreader,serif;font-size:25px;font-weight:500;color:#0b0f17;">Compare projects</div>
+            <div style="font-size:13px;color:#9aa0b2;margin-top:4px;">Side-by-side on what matters for investors.</div>
+          </div>
+          <!-- header cards -->
+          <div style="display:flex;gap:11px;padding:4px 18px 0;">
+            <div style="flex:1;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #eef0f5;">
+              <div style="height:90px;background:{{ cA.grad }};position:relative;"><div style="position:absolute;top:7px;left:7px;display:flex;align-items:center;gap:3px;padding:3px 7px;border-radius:14px;background:rgba(255,255,255,.92);"><svg width="9" height="9" viewBox="0 0 24 24" fill="#00b67a"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg><span style="font-size:8px;font-weight:800;color:#0b8a5c;">RERA</span></div></div>
+              <div style="padding:10px 11px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">{{ cA.name }}</div><div style="font-size:10.5px;color:#9aa0b2;margin-top:2px;">{{ cA.area }}</div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;width:30px;"><div style="width:30px;height:30px;border-radius:50%;background:#0b0f17;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;">VS</div></div>
+            <div style="flex:1;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #eef0f5;">
+              <div style="height:90px;background:{{ cB.grad }};position:relative;"><div style="position:absolute;top:7px;left:7px;display:flex;align-items:center;gap:3px;padding:3px 7px;border-radius:14px;background:rgba(255,255,255,.92);"><svg width="9" height="9" viewBox="0 0 24 24" fill="#00b67a"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg><span style="font-size:8px;font-weight:800;color:#0b8a5c;">RERA</span></div></div>
+              <div style="padding:10px 11px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">{{ cB.name }}</div><div style="font-size:10.5px;color:#9aa0b2;margin-top:2px;">{{ cB.area }}</div></div>
+            </div>
+          </div>
+          <!-- comparison rows -->
+          <div style="padding:18px 18px 4px;">
+            <div style="border-radius:18px;background:#fff;border:1px solid #eef0f5;overflow:hidden;">
+              <sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="8">
+                <div style="border-bottom:1px solid #f1f3f8;">
+                  <div style="text-align:center;font-size:10px;font-weight:800;color:#c2c7d2;letter-spacing:.4px;padding:9px 0 3px;text-transform:uppercase;">{{ r.k }}</div>
+                  <div style="display:flex;align-items:stretch;padding:0 0 9px;">
+                    <div style="flex:1;text-align:center;font-size:13px;font-weight:800;color:{{ r.aColor }};padding:0 8px;">{{ r.a }}</div>
+                    <div style="width:1px;background:#f1f3f8;"></div>
+                    <div style="flex:1;text-align:center;font-size:13px;font-weight:800;color:{{ r.bColor }};padding:0 8px;">{{ r.b }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:11px;margin-top:16px;">
+              <div onClick="{{ openCompareA }}" style="flex:1;text-align:center;height:50px;border-radius:14px;border:1.5px solid #e6e9f0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0b0f17;cursor:pointer;">View {{ cA.name }}</div>
+              <div onClick="{{ openCompareB }}" style="flex:1;text-align:center;height:50px;border-radius:14px;border:1.5px solid #e6e9f0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0b0f17;cursor:pointer;">View {{ cB.name }}</div>
+            </div>
+            <div style="margin-top:12px;display:flex;align-items:center;gap:9px;padding:13px 14px;border-radius:14px;background:rgba(0,182,122,.06);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 7-8" stroke="#00b67a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h4v4" stroke="#00b67a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:12px;font-weight:700;color:#0b8a5c;">{{ cmpWinner }} has the higher projected ROI</span></div>
+          </div>
+        </div>
+      </sc-if>
+
+<!-- BUILDER DASHBOARD -->
+      <sc-if value="{{ isBuilder }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#0a0d16;animation:scrIn .4s ease;padding-bottom:40px;">
+          <div style="padding:58px 22px 18px;background:radial-gradient(120% 100% at 80% 0,#16213e,#0a0d16 70%);">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:11px;min-width:0;flex:1;"><div style="width:44px;height:44px;border-radius:13px;background:linear-gradient(155deg,#0a2540,#3b6fd4);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0;">AD</div><div style="min-width:0;"><div style="display:flex;align-items:center;gap:5px;"><span style="font-size:15px;font-weight:800;color:#fff;white-space:nowrap;">Auric Developers</span><svg width="14" height="14" viewBox="0 0 24 24" fill="#0a4dff" style="flex-shrink:0;"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg></div><div style="font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;">RERA-registered · Selling on LaunchNest since 2021</div></div></div>
+              <div onClick="{{ goBuilderBack }}" style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <!-- KPI cards -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px;">
+              <div style="padding:15px;border-radius:18px;background:linear-gradient(150deg,#0a4dff,#0833b0);"><div style="font-size:11px;color:rgba(255,255,255,.7);">Bookings this month</div><div style="font-size:27px;font-weight:800;color:#fff;margin-top:5px;">38</div><div style="font-size:11px;color:#9fffd8;font-weight:700;margin-top:2px;">▲ 22% vs last</div></div>
+              <div style="padding:15px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);"><div style="font-size:11px;color:rgba(255,255,255,.6);">Booking value</div><div style="font-size:27px;font-weight:800;color:#fff;margin-top:5px;">₹96 Cr</div><div style="font-size:11px;color:#9fffd8;font-weight:700;margin-top:2px;">▲ 14% vs last</div></div>
+              <div style="padding:15px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);"><div style="font-size:11px;color:rgba(255,255,255,.6);">Active leads</div><div style="font-size:27px;font-weight:800;color:#fff;margin-top:5px;">214</div><div style="font-size:11px;color:#ffb86b;font-weight:700;margin-top:2px;">42 hot</div></div>
+              <div style="padding:15px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);"><div style="font-size:11px;color:rgba(255,255,255,.6);">Site visits</div><div style="font-size:27px;font-weight:800;color:#fff;margin-top:5px;">57</div><div style="font-size:11px;color:rgba(255,255,255,.45);font-weight:700;margin-top:2px;">this week</div></div>
+            </div>
+          </div>
+
+          <!-- escrow payout -->
+          <div style="padding:14px 22px 0;">
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(0,182,122,.16),rgba(0,182,122,.05));border:1px solid rgba(0,182,122,.25);">
+              <div style="width:40px;height:40px;border-radius:12px;background:rgba(0,182,122,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#00d492" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.6" stroke="#00d492" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div style="flex:1;min-width:0;"><div style="font-size:13px;font-weight:800;color:#fff;">₹4.2 Cr releasing from escrow</div><div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;">11 token payments clear on Jul 4 · zero disputes</div></div>
+              <div style="font-size:11px;font-weight:800;color:#00d492;white-space:nowrap;cursor:pointer;">Details</div>
+            </div>
+          </div>
+
+          <!-- sales chart -->
+          <div style="padding:14px 22px 4px;">
+            <div style="padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;"><span style="font-size:13px;font-weight:800;color:#fff;">Bookings trend</span><span style="font-size:11px;color:rgba(255,255,255,.45);">Last 7 months</span></div>
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:96px;">
+                <sc-for list="{{ chartBars }}" as="b" hint-placeholder-count="7">
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;"><div style="width:100%;border-radius:6px 6px 3px 3px;background:{{ b.bg }};height:{{ b.h }};transform-origin:bottom;animation:barGrow .6s ease both;"></div><span style="font-size:9px;color:rgba(255,255,255,.4);font-weight:700;">{{ b.m }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <!-- quick actions -->
+          <div class="nos" style="display:flex;gap:10px;overflow-x:auto;padding:14px 22px 4px;">
+            <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:14px;background:#0a4dff;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Upload project</div>
+            <div style="flex-shrink:0;padding:11px 15px;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;">Manage inventory</div>
+            <div style="flex-shrink:0;padding:11px 15px;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;">Run an offer</div>
+            <div style="flex-shrink:0;padding:11px 15px;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;">Visit slots</div>
+          </div>
+
+          <!-- inventory -->
+          <div style="padding:16px 22px 4px;"><div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;"><span style="font-size:13px;font-weight:800;color:#fff;">Live inventory · Meridian Skyline</span><span style="font-size:11px;color:rgba(255,255,255,.45);">58 units unsold</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ builderInventory }}" as="t" hint-placeholder-count="3">
+                <div style="padding:13px 15px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;"><span style="font-size:13px;font-weight:800;color:#fff;">{{ t.tower }}</span><span style="font-size:11px;color:rgba(255,255,255,.55);">{{ t.left }} left of {{ t.total }}</span></div>
+                  <div style="height:7px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;"><div style="height:100%;border-radius:5px;background:linear-gradient(90deg,#00b67a,#0a4dff);width:{{ t.pct }};"></div></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;"><span style="font-size:11px;color:rgba(255,255,255,.5);">{{ t.price }} avg ticket</span><span style="font-size:11px;font-weight:700;color:{{ t.paceColor }};">{{ t.pace }}</span></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- leads -->
+          <!-- lead pipeline -->
+          <div style="padding:16px 22px 4px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:13px;font-weight:800;color:#fff;">Lead pipeline</span><span style="font-size:11px;color:rgba(255,255,255,.45);">30 days</span></div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              <sc-for list="{{ leadFunnel }}" as="f" hint-placeholder-count="4">
+                <div style="padding:11px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);text-align:center;"><div style="font-size:19px;font-weight:800;color:{{ f.color }};">{{ f.n }}</div><div style="font-size:9.5px;font-weight:700;color:rgba(255,255,255,.5);margin-top:2px;">{{ f.label }}</div></div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="padding:16px 22px 4px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:13px;font-weight:800;color:#fff;">Needs a reply</span><span style="font-size:11px;color:#5b8cff;font-weight:700;">View all</span></div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <sc-for list="{{ builderLeads }}" as="l" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);">
+                  <div style="width:38px;height:38px;border-radius:11px;flex-shrink:0;background:{{ l.color }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;">{{ l.init }}</div>
+                  <div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:800;color:#fff;">{{ l.name }}</div><div style="font-size:11px;color:rgba(255,255,255,.5);">{{ l.proj }} · {{ l.time }}</div></div>
+                  <div style="font-size:10.5px;font-weight:800;color:{{ l.color }};background:rgba(255,255,255,.08);padding:5px 10px;border-radius:20px;white-space:nowrap;">{{ l.stage }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- CONSTRUCTION UPDATES -->
+      <sc-if value="{{ isConstruction }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:40px;">
+          <div style="position:relative;height:230px;background:{{ detail.grad }};">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 40%,rgba(0,0,0,.55));"></div>
+            <div onClick="{{ openDetailBack }}" style="position:absolute;top:56px;left:18px;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="#0b0f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="position:absolute;bottom:18px;left:20px;right:20px;"><div style="font-size:11px;color:rgba(255,255,255,.8);font-weight:700;">CONSTRUCTION UPDATES</div><div style="font-family:Newsreader,serif;font-size:25px;font-weight:500;color:#fff;margin-top:3px;">{{ detail.name }}</div></div>
+          </div>
+
+          <!-- progress summary -->
+          <div style="margin:-30px 18px 0;position:relative;padding:18px;border-radius:20px;background:#fff;border:1px solid #eef0f5;box-shadow:0 20px 40px -22px rgba(10,30,80,.4);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><div><div style="font-size:11px;color:#9aa0b2;font-weight:600;">Overall completion</div><div style="font-size:30px;font-weight:800;color:#0b0f17;">{{ detail.progress }}%</div></div><div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0b8a5c;background:rgba(0,182,122,.1);padding:5px 11px;border-radius:20px;"><div style="width:6px;height:6px;border-radius:50%;background:#00b67a;"></div>On schedule</div></div>
+            <div style="height:9px;border-radius:6px;background:#eef0f5;overflow:hidden;"><div style="height:100%;border-radius:6px;background:linear-gradient(90deg,#0a4dff,#00b67a);width:{{ detail.progPct }};transform-origin:left;animation:barGrow 1s .2s both;"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;"><span style="font-size:11px;color:#9aa0b2;font-weight:600;">Updated 2 days ago</span><span style="font-size:11px;color:#9aa0b2;font-weight:600;">Possession {{ detail.possession }}</span></div>
+          </div>
+
+          <!-- latest photos -->
+          <div style="padding:20px 20px 4px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:13px;font-weight:800;color:#0b0f17;">Latest site media</span><span style="font-size:11px;color:#9aa0b2;">Jul 2026</span></div>
+            <div class="nos" style="display:flex;gap:11px;overflow-x:auto;">
+              <div style="flex-shrink:0;width:200px;height:130px;border-radius:16px;position:relative;background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.25),transparent 50%),linear-gradient(150deg,#3b6fd4,#0a2540);"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0b0f17"><path d="M8 5v14l11-7z"/></svg></div></div><div style="position:absolute;bottom:8px;left:10px;font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:12px;">Drone flythrough</div></div>
+              <div style="flex-shrink:0;width:160px;height:130px;border-radius:16px;background:radial-gradient(110% 90% at 70% 80%,rgba(255,255,255,.2),transparent 50%),linear-gradient(200deg,#0b3d2e,#39c98a);"></div>
+              <div style="flex-shrink:0;width:160px;height:130px;border-radius:16px;background:linear-gradient(160deg,#24303a,#9fb2c4);"></div>
+            </div>
+          </div>
+
+          <!-- timeline -->
+          <div style="padding:20px 22px 4px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;margin-bottom:16px;">Milestone timeline</div>
+            <div style="position:relative;padding-left:8px;">
+              <sc-for list="{{ constMilestones }}" as="m" hint-placeholder-count="6">
+                <div style="display:flex;gap:14px;padding-bottom:18px;position:relative;">
+                  <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+                    <div style="width:16px;height:16px;border-radius:50%;background:{{ m.dot }};box-shadow:0 0 0 4px {{ m.ring }};z-index:1;"></div>
+                    <div style="flex:1;width:2px;background:#eef0f5;margin-top:2px;"></div>
+                  </div>
+                  <div style="flex:1;padding-bottom:4px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:13.5px;font-weight:800;color:{{ m.tcol }};">{{ m.t }}</span><span style="font-size:11px;font-weight:700;color:#9aa0b2;">{{ m.d }}</span></div>
+                    <sc-if value="{{ m.active }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top:9px;height:7px;border-radius:5px;background:#eef0f5;overflow:hidden;"><div style="height:100%;border-radius:5px;background:linear-gradient(90deg,#0a4dff,#00b67a);width:{{ m.barW }};"></div></div>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ADMIN DASHBOARD -->
+      <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#0a0d16;animation:scrIn .4s ease;padding-bottom:40px;">
+          <div style="padding:58px 22px 16px;background:radial-gradient(120% 100% at 20% 0,#1a1230,#0a0d16 70%);">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div><div style="display:flex;align-items:center;gap:7px;"><div style="width:9px;height:9px;border-radius:50%;background:#ff4d6d;"></div><span style="font-size:11px;font-weight:800;color:#ff7a90;letter-spacing:.5px;">ADMIN CONSOLE</span></div><div style="font-family:Newsreader,serif;font-size:24px;font-weight:500;color:#fff;margin-top:4px;">Platform control</div></div>
+              <div onClick="{{ goBuilderBack }}" style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;">
+              <div style="padding:13px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);"><div style="font-size:22px;font-weight:800;color:#fff;">7</div><div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;">Pending builders</div></div>
+              <div style="padding:13px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);"><div style="font-size:22px;font-weight:800;color:#fff;">23</div><div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;">RERA to verify</div></div>
+              <div style="padding:13px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);"><div style="font-size:22px;font-weight:800;color:#ff7a90;">4</div><div style="font-size:10px;color:rgba(255,255,255,.55);margin-top:2px;">Open disputes</div></div>
+            </div>
+          </div>
+
+          <!-- pending approvals -->
+          <div style="padding:16px 22px 4px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:13px;font-weight:800;color:#fff;">Builder approvals</span><span style="font-size:11px;color:#5b8cff;font-weight:700;">7 pending</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ adminBuilders }}" as="b" hint-placeholder-count="3">
+                <div style="padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><div style="width:40px;height:40px;border-radius:12px;flex-shrink:0;background:{{ b.color }};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;">{{ b.init }}</div><div style="flex:1;"><div style="font-size:14px;font-weight:800;color:#fff;">{{ b.name }}</div><div style="font-size:11px;color:rgba(255,255,255,.5);">{{ b.city }} · {{ b.docs }} submitted</div></div></div>
+                  <div style="display:flex;gap:9px;"><div style="flex:1;text-align:center;height:40px;border-radius:12px;background:#00b67a;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve</div><div style="flex:1;text-align:center;height:40px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;">Review docs</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- commissions + disputes -->
+          <div style="padding:16px 22px 4px;display:grid;grid-template-columns:1fr;gap:11px;">
+            <div style="padding:16px;border-radius:18px;background:linear-gradient(150deg,#0a4dff,#0833b0);"><div style="display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:11px;color:rgba(255,255,255,.7);">Commission this month</div><div style="font-size:26px;font-weight:800;color:#fff;margin-top:4px;">₹1.84 Cr</div></div><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 7-8" stroke="#9fffd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h4v4" stroke="#9fffd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+            <div style="padding:14px 16px;border-radius:18px;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.2);display:flex;align-items:center;gap:12px;"><div style="width:40px;height:40px;border-radius:12px;background:rgba(255,77,109,.18);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="#ff7a90" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="flex:1;"><div style="font-size:13.5px;font-weight:800;color:#fff;">4 open disputes</div><div style="font-size:11px;color:rgba(255,255,255,.55);">2 need escalation review</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+      </sc-if>
+
+<!-- PROFILE -->
+      <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:118px;">
+          <div style="padding:58px 22px 26px;background:radial-gradient(120% 100% at 70% 0,#10306e,#0a2bb0 70%,#0a4dff);border-radius:0 0 30px 30px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:62px;height:62px;border-radius:20px;background:linear-gradient(155deg,#fff,#dfe8ff);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#0a2bb0;flex-shrink:0;">RS</div>
+              <div style="flex:1;"><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:18px;font-weight:800;color:#fff;">Rahul Sharma</span><svg width="15" height="15" viewBox="0 0 24 24" fill="#00ff9d"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg></div><div style="font-size:12.5px;color:rgba(255,255,255,.72);margin-top:2px;">+91 98765 43210 · KYC verified</div></div>
+              <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="#fff" stroke-width="1.7"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.6.1-1Z" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:18px;">
+              <div style="flex:1;text-align:center;padding:11px;border-radius:14px;background:rgba(255,255,255,.12);"><div style="font-size:19px;font-weight:800;color:#fff;">{{ savedCount }}</div><div style="font-size:10.5px;color:rgba(255,255,255,.7);margin-top:1px;">Saved</div></div>
+              <div style="flex:1;text-align:center;padding:11px;border-radius:14px;background:rgba(255,255,255,.12);"><div style="font-size:19px;font-weight:800;color:#fff;">1</div><div style="font-size:10.5px;color:rgba(255,255,255,.7);margin-top:1px;">Booked</div></div>
+              <div style="flex:1;text-align:center;padding:11px;border-radius:14px;background:rgba(255,255,255,.12);"><div style="font-size:19px;font-weight:800;color:#fff;">3</div><div style="font-size:10.5px;color:rgba(255,255,255,.7);margin-top:1px;">Visits</div></div>
+            </div>
+          </div>
+
+          <!-- booked property -->
+          <div style="padding:20px 20px 4px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;margin-bottom:12px;">Booked property</div>
+            <div onClick="{{ detailOpenP1 }}" style="padding:14px;border-radius:18px;background:linear-gradient(135deg,#04130d,#0b3d2e);position:relative;overflow:hidden;cursor:pointer;">
+              <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,122,.4),transparent 70%);"></div>
+              <div style="position:relative;display:flex;gap:13px;align-items:center;">
+                <div style="width:56px;height:56px;border-radius:14px;flex-shrink:0;background:{{ detail.grad }};"></div>
+                <div style="flex:1;"><div style="font-size:15px;font-weight:800;color:#fff;">{{ detail.name }}</div><div style="font-size:11.5px;color:rgba(255,255,255,.6);margin-top:2px;">Unit 1203 · Token paid</div><div style="display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:3px 9px;border-radius:20px;background:rgba(0,182,122,.2);font-size:10px;font-weight:800;color:#00ff9d;">Agreement pending</div></div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- saved -->
+          <div style="padding:18px 20px 4px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:13px;font-weight:800;color:#0b0f17;">Saved projects</span><span style="font-size:11px;color:#9aa0b2;">{{ savedCount }} homes</span></div>
+            <div class="nos" style="display:flex;gap:12px;overflow-x:auto;">
+              <sc-for list="{{ savedCards }}" as="p" hint-placeholder-count="2">
+                <div onClick="{{ p.open }}" style="flex-shrink:0;width:170px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #eef0f5;cursor:pointer;">
+                  <div style="height:96px;background:{{ p.grad }};"></div>
+                  <div style="padding:10px 11px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">{{ p.name }}</div><div style="font-size:10.5px;color:#9aa0b2;margin-top:1px;">{{ p.area }}</div><div style="font-size:13px;font-weight:800;color:#0a4dff;margin-top:6px;">{{ p.priceLabel }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- menu -->
+          <div style="padding:18px 20px 4px;display:flex;flex-direction:column;gap:9px;">
+            <sc-for list="{{ profileMenu }}" as="m" hint-placeholder-count="4">
+              <div onClick="{{ m.go }}" style="display:flex;align-items:center;gap:13px;padding:14px;border-radius:16px;background:#fff;border:1px solid #eef0f5;cursor:pointer;">
+                <div style="width:40px;height:40px;border-radius:12px;flex-shrink:0;background:{{ m.bg }};display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:50%;background:{{ m.color }};"></div></div>
+                <div style="flex:1;"><div style="font-size:13.5px;font-weight:800;color:#0b0f17;">{{ m.label }}</div><div style="font-size:11px;color:#9aa0b2;margin-top:1px;">{{ m.sub }}</div></div>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="#c2c7d2" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- LOAN ELIGIBILITY -->
+      <sc-if value="{{ isLoan }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:40px;">
+          <div style="padding:56px 22px 14px;display:flex;align-items:center;gap:13px;">
+            <div onClick="{{ openDetailBack }}" style="width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e6e9f0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="#0b0f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div style="font-family:Newsreader,serif;font-size:21px;font-weight:500;color:#0b0f17;">Loan eligibility</div><div style="font-size:11.5px;color:#9aa0b2;">Estimate in seconds · no credit hit</div></div>
+          </div>
+
+          <!-- eligibility meter -->
+          <div style="padding:8px 20px 4px;">
+            <div style="padding:22px 18px;border-radius:22px;background:linear-gradient(135deg,#0b0f17,#16213e);text-align:center;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:-30px;left:-20px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(10,77,255,.35),transparent 70%);"></div>
+              <div style="position:relative;width:180px;height:90px;margin:0 auto 4px;overflow:hidden;">
+                <div style="width:180px;height:180px;border-radius:50%;background:conic-gradient(from 270deg,{{ meterColor }} 0deg,{{ meterColor }} {{ meterDeg }}deg,rgba(255,255,255,.12) {{ meterDeg }}deg,rgba(255,255,255,.12) 180deg);"></div>
+                <div style="position:absolute;top:14px;left:14px;width:152px;height:152px;border-radius:50%;background:#0b0f17;"></div>
+                <div style="position:absolute;bottom:0;left:0;right:0;text-align:center;"><div style="font-size:13px;font-weight:800;color:{{ meterColor }};">{{ meterLabel }}</div></div>
+              </div>
+              <div style="position:relative;font-size:11px;color:rgba(255,255,255,.6);margin-top:6px;">You're eligible for up to</div>
+              <div style="position:relative;font-size:32px;font-weight:800;color:#fff;letter-spacing:-.5px;">{{ eligibleLabel }}</div>
+              <div style="position:relative;font-size:11px;color:rgba(255,255,255,.5);margin-top:3px;">at 8.5% over {{ tenure }} years · EMI {{ maxEmiLabel }}/mo</div>
+            </div>
+          </div>
+
+          <!-- income input -->
+          <div style="padding:20px 22px 4px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:13px;font-weight:800;color:#0b0f17;">Monthly income</span><span style="font-size:16px;font-weight:800;color:#0a4dff;">{{ incomeLabel }}</span></div>
+            <input type="range" min="40000" max="500000" step="5000" value="{{ income }}" onInput="{{ setIncome }}" style="width:100%;height:6px;border-radius:5px;-webkit-appearance:none;appearance:none;outline:none;background:linear-gradient(90deg,#0a4dff {{ incomeSliderPct }},#e6e9f0 {{ incomeSliderPct }});cursor:pointer;" />
+            <div style="display:flex;justify-content:space-between;margin-top:7px;"><span style="font-size:10.5px;color:#9aa0b2;">₹40K</span><span style="font-size:10.5px;color:#9aa0b2;">₹5L</span></div>
+
+            <div style="font-size:13px;font-weight:800;color:#0b0f17;margin:20px 0 12px;">Loan tenure</div>
+            <div style="display:flex;gap:8px;">
+              <sc-for list="{{ tenureChips }}" as="t" hint-placeholder-count="5">
+                <div onClick="{{ t.set }}" style="flex:1;text-align:center;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};border:1.5px solid {{ t.bd }};">{{ t.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- bank offers -->
+          <div style="padding:20px 20px 4px;"><div style="font-size:13px;font-weight:800;color:#0b0f17;margin-bottom:12px;">Pre-approved bank offers</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ banks }}" as="b" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:#fff;border:1px solid #eef0f5;">
+                  <div style="width:42px;height:42px;border-radius:12px;flex-shrink:0;background:{{ b.logo }};display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V9l7-4 7 4v12M9 21v-6h6v6" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+                  <div style="flex:1;"><div style="font-size:13.5px;font-weight:800;color:#0b0f17;">{{ b.bank }}</div><div style="font-size:11px;color:#9aa0b2;margin-top:1px;">EMI {{ b.emi }}/mo</div></div>
+                  <div style="text-align:right;"><div style="font-size:15px;font-weight:800;color:#0b8a5c;">{{ b.rate }}%</div><div style="font-size:9.5px;color:#9aa0b2;">interest p.a.</div></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:14px;text-align:center;font-size:10.5px;color:#c2c7d2;">Indicative only · final approval subject to bank verification</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- NOTIFICATIONS -->
+      <sc-if value="{{ isNotifications }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;animation:scrIn .4s ease;padding-bottom:40px;">
+          <div style="position:sticky;top:0;z-index:8;background:rgba(251,251,253,.92);backdrop-filter:blur(16px);padding:56px 22px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(11,30,80,.05);">
+            <div style="display:flex;align-items:center;gap:13px;"><div onClick="{{ goHome }}" style="width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid #e6e9f0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="#0b0f17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-family:Newsreader,serif;font-size:21px;font-weight:500;color:#0b0f17;">Notifications</div></div>
+            <span style="font-size:12px;font-weight:700;color:#0a4dff;cursor:pointer;">Mark all read</span>
+          </div>
+          <div style="padding:16px 20px 4px;">
+            <sc-for list="{{ notifGroups }}" as="g" hint-placeholder-count="2">
+              <div style="margin-bottom:6px;"><div style="font-size:11px;font-weight:800;color:#9aa0b2;letter-spacing:.4px;text-transform:uppercase;margin:8px 2px 11px;">{{ g.day }}</div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+                    <div style="display:flex;gap:12px;padding:14px;border-radius:16px;background:{{ n.bg }};border:1px solid {{ n.bd }};position:relative;">
+                      <div style="width:40px;height:40px;border-radius:12px;flex-shrink:0;background:{{ n.iconBg }};display:flex;align-items:center;justify-content:center;"><div style="width:9px;height:9px;border-radius:50%;background:{{ n.color }};"></div></div>
+                      <div style="flex:1;min-width:0;"><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;"><span style="font-size:10px;font-weight:800;color:{{ n.color }};letter-spacing:.3px;text-transform:uppercase;">{{ n.type }}</span></div><div style="font-size:13.5px;font-weight:800;color:#0b0f17;line-height:1.25;">{{ n.title }}</div><div style="font-size:11.5px;color:#9aa0b2;margin-top:3px;">{{ n.sub }}</div></div>
+                      <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><div style="width:8px;height:8px;border-radius:50%;background:#0a4dff;flex-shrink:0;margin-top:4px;"></div></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!--SCR-->
+
+      <!-- bottom nav -->
+      <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:55;padding:10px 14px 26px;background:linear-gradient(to top,rgba(251,251,253,.96) 64%,rgba(251,251,253,0));">
+          <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(11,30,80,.07);box-shadow:0 12px 30px -10px rgba(10,30,80,.22);border-radius:24px;padding:9px 8px;">
+            <div onClick="{{ goHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:{{ cHome }};">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="{{ fHome }}"/></svg>
+              <span style="font-size:10.5px;font-weight:700;">Home</span>
+            </div>
+            <div onClick="{{ goExplore }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:{{ cExplore }};">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span style="font-size:10.5px;font-weight:700;">Explore</span>
+            </div>
+            <div onClick="{{ goCompare }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:{{ cCompare }};">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 7h14M5 7l-2.5 6h5L5 7Zm14 0-2.5 6h5L19 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span style="font-size:10.5px;font-weight:700;">Compare</span>
+            </div>
+            <div onClick="{{ goVisits }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:{{ cVisits }};">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span style="font-size:10.5px;font-weight:700;">Visits</span>
+            </div>
+            <div onClick="{{ goProfile }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:{{ cProfile }};">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span style="font-size:10.5px;font-weight:700;">Profile</span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- launcher button -->
+      <div onClick="{{ toggleMenu }}" style="position:absolute;right:14px;bottom:108px;z-index:70;width:42px;height:42px;border-radius:14px;background:rgba(11,16,32,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(10,30,80,.5);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="#fff"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="#fff" opacity=".55"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="#fff" opacity=".55"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="#fff"/></svg>
+      </div>
+
+      <!-- launcher overlay -->
+      <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;inset:0;z-index:80;background:rgba(7,10,22,.5);backdrop-filter:blur(8px);animation:scrIn .25s ease;" onClick="{{ closeMenu }}">
+          <div class="nos" style="position:absolute;left:0;right:0;bottom:0;max-height:84%;overflow-y:auto;background:#fff;border-radius:30px 30px 0 0;padding:20px 18px 30px;" onClick="{{ stop }}">
+            <div style="width:42px;height:5px;border-radius:3px;background:#e3e6ee;margin:0 auto 16px;"></div>
+            <div style="font-family:Newsreader,serif;font-size:21px;font-weight:500;color:#0b0f17;margin-bottom:3px;">All screens</div>
+            <div style="font-size:12.5px;color:#8a90a2;margin-bottom:16px;">Jump anywhere in the LaunchNest prototype</div>
+            <sc-for list="{{ menuItems }}" as="m" hint-placeholder-count="6">
+              <div onClick="{{ m.go }}" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:15px;cursor:pointer;margin-bottom:6px;background:#f6f7fb;">
+                <div style="width:34px;height:34px;border-radius:11px;background:{{ m.bg }};display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;flex-shrink:0;">{{ m.n }}</div>
+                <div style="font-size:14px;font-weight:600;color:#1a1f2e;">{{ m.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SPLASH -->
+      <sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow:hidden;background:radial-gradient(120% 80% at 50% 22%,#1a3fd6 0%,#0a2bb0 40%,#06165f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="position:absolute;top:-60px;right:-50px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,122,.45),transparent 65%);filter:blur(12px);"></div>
+          <div style="position:absolute;bottom:40px;left:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(91,140,255,.4),transparent 65%);filter:blur(10px);"></div>
+          <div style="position:relative;display:flex;align-items:center;justify-content:center;width:128px;height:128px;">
+            <div style="position:absolute;inset:0;border-radius:36px;border:1.5px solid rgba(255,255,255,.5);animation:ringPulse 2.4s ease-out infinite;"></div>
+            <div style="position:relative;width:104px;height:104px;border-radius:30px;background:linear-gradient(155deg,#ffffff,#dfe8ff);box-shadow:0 30px 60px -16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;animation:popIn .9s cubic-bezier(.2,.8,.2,1);">
+              <svg width="58" height="58" viewBox="0 0 48 48" fill="none"><path d="M8 26 24 12l16 14" stroke="#0a2bb0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 24v13a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V24" stroke="#0a2bb0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 33 4 4 8-9" stroke="#00b67a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div style="font-family:Newsreader,serif;font-size:38px;font-weight:500;color:#fff;letter-spacing:.5px;margin-top:30px;animation:fadeUp .8s .2s both;">LaunchNest</div>
+          <div style="font-family:Newsreader,serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.78);margin-top:6px;animation:fadeUp .8s .4s both;">Verified Homes. Direct Booking.</div>
+          <div style="position:absolute;bottom:54px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:8px 15px;border-radius:30px;animation:fadeUp .8s .6s both;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.6" stroke="#00ffb0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span style="font-size:12px;font-weight:700;color:#fff;letter-spacing:.4px;">RERA-VERIFIED MARKETPLACE</span>
+          </div>
+          <div onClick="{{ goOnboard }}" style="position:absolute;top:18px;right:22px;z-index:5;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);cursor:pointer;">Skip</div>
+        </div>
+      </sc-if>
+
+      <!-- ONBOARDING -->
+      <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow:hidden;background:#fbfbfd;display:flex;flex-direction:column;">
+          <!-- illustration stage -->
+          <div style="position:relative;height:474px;flex-shrink:0;overflow:hidden;border-radius:0 0 38px 38px;">
+            <sc-if value="{{ ob0 }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;background:radial-gradient(110% 80% at 50% 12%,#1a3fd6,#0a2bb0 45%,#06165f);animation:scrIn .45s ease;">
+                <div style="position:absolute;top:74px;left:34px;width:184px;height:230px;border-radius:24px;background:radial-gradient(120% 90% at 70% 10%,rgba(255,255,255,.3),transparent 50%),linear-gradient(160deg,#0a2540,#3b6fd4);box-shadow:0 30px 60px -18px rgba(0,0,0,.5);animation:floaty 5s ease-in-out infinite;"></div>
+                <div style="position:absolute;top:150px;right:28px;width:200px;padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.16);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 40px -14px rgba(0,0,0,.4);animation:floaty2 5.5s ease-in-out infinite;">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:30px;height:30px;border-radius:9px;background:#00b67a;display:flex;align-items:center;justify-content:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div style="font-size:12px;font-weight:800;color:#fff;">RERA Approved</div><div style="font-size:10px;color:rgba(255,255,255,.7);">P51800012345</div></div></div>
+                  <div style="height:7px;border-radius:4px;background:rgba(255,255,255,.28);margin-bottom:6px;"></div>
+                  <div style="height:7px;border-radius:4px;background:rgba(255,255,255,.18);width:70%;"></div>
+                </div>
+                <div style="position:absolute;bottom:34px;left:40px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:30px;backdrop-filter:blur(14px);animation:floaty 6s ease-in-out infinite;"><div style="width:7px;height:7px;border-radius:50%;background:#00ffb0;"></div><span style="font-size:11px;font-weight:700;color:#fff;">12,400+ verified projects</span></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ ob1 }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;background:radial-gradient(110% 80% at 50% 12%,#0f8a63,#067a52 45%,#04412f);animation:scrIn .45s ease;">
+                <div style="position:absolute;top:90px;left:50%;margin-left:-114px;width:228px;padding:16px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 30px 60px -18px rgba(0,0,0,.45);animation:floaty 5s ease-in-out infinite;">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,#0a2540,#3b6fd4);"></div><div style="flex:1;"><div style="font-size:13px;font-weight:800;color:#0b0f17;">Auric Developers</div><div style="display:flex;align-items:center;gap:4px;font-size:10px;color:#00b67a;font-weight:700;"><svg width="11" height="11" viewBox="0 0 24 24" fill="#00b67a"><path d="M12 2 15 8l6.5.6-5 4.3 1.6 6.4L12 16l-6.1 3.3L7.5 13l-5-4.3L9 8z"/></svg>Verified builder</div></div></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:13px;background:#f3f5fa;margin-bottom:8px;"><span style="font-size:11px;color:#6b7180;font-weight:600;">Direct price</span><span style="font-size:14px;font-weight:800;color:#0b0f17;">₹2.4 Cr</span></div>
+                  <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:13px;background:#0a4dff;color:#fff;font-size:12px;font-weight:800;">Reserve flat — 0% brokerage</div>
+                </div>
+                <div style="position:absolute;bottom:30px;right:30px;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;animation:floaty2 5.5s ease-in-out infinite;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="11" r="2.4" stroke="#fff" stroke-width="1.7"/></svg></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ ob2 }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;background:radial-gradient(110% 80% at 50% 12%,#3f2a5e,#2a1c44 50%,#160e29);animation:scrIn .45s ease;">
+                <div style="position:absolute;top:80px;left:30px;right:30px;padding:16px;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 30px 60px -18px rgba(0,0,0,.45);animation:floaty 5s ease-in-out infinite;">
+                  <div style="font-size:12px;font-weight:800;color:#0b0f17;margin-bottom:12px;">Construction progress</div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><div style="width:22px;height:22px;border-radius:50%;background:#00b67a;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size:11px;font-weight:600;color:#0b0f17;">Foundation & structure</span></div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><div style="width:22px;height:22px;border-radius:50%;background:#00b67a;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size:11px;font-weight:600;color:#0b0f17;">Brickwork — 14th floor</span></div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:22px;height:22px;border-radius:50%;border:2px solid #d6dae4;"></div><span style="font-size:11px;font-weight:600;color:#9aa0b2;">Finishing & handover</span></div>
+                  <div style="margin-top:14px;height:8px;border-radius:5px;background:#eef0f5;overflow:hidden;"><div style="height:100%;width:62%;border-radius:5px;background:linear-gradient(90deg,#0a4dff,#00b67a);transform-origin:left;animation:barGrow 1s .2s both;"></div></div>
+                  <div style="display:flex;justify-content:space-between;margin-top:7px;"><span style="font-size:10px;color:#6b7180;font-weight:600;">62% complete</span><span style="font-size:10px;color:#0a4dff;font-weight:700;">On schedule</span></div>
+                </div>
+                <div style="position:absolute;bottom:30px;left:34px;display:flex;gap:8px;animation:floaty2 5.5s ease-in-out infinite;"><div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(160deg,#3b6fd4,#0a2540);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);"></div><div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(160deg,#86c9d6,#2f6470);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);"></div></div>
+              </div>
+            </sc-if>
+          </div>
+          <!-- copy + controls -->
+          <div style="flex:1;display:flex;flex-direction:column;padding:30px 30px 28px;">
+            <sc-if value="{{ ob0 }}" hint-placeholder-val="{{ true }}">
+              <div><div style="font-family:Newsreader,serif;font-size:31px;line-height:1.12;font-weight:500;color:#0b0f17;">Find <span style="font-style:italic;color:#0a4dff;">RERA-approved</span> projects you can trust</div><div style="font-size:14.5px;line-height:1.55;color:#6b7180;margin-top:14px;">Every listing is verified against the official RERA registry — no fake inventory, no surprises.</div></div>
+            </sc-if>
+            <sc-if value="{{ ob1 }}" hint-placeholder-val="{{ false }}">
+              <div><div style="font-family:Newsreader,serif;font-size:31px;line-height:1.12;font-weight:500;color:#0b0f17;">Book <span style="font-style:italic;color:#00b67a;">directly</span> from builders</div><div style="font-size:14.5px;line-height:1.55;color:#6b7180;margin-top:14px;">Transparent pricing, zero brokerage. Reserve your flat and pay a token straight to the developer.</div></div>
+            </sc-if>
+            <sc-if value="{{ ob2 }}" hint-placeholder-val="{{ false }}">
+              <div><div style="font-family:Newsreader,serif;font-size:31px;line-height:1.12;font-weight:500;color:#0b0f17;">Track <span style="font-style:italic;color:#6c47b6;">construction</span> & paperwork live</div><div style="font-size:14.5px;line-height:1.55;color:#6b7180;margin-top:14px;">Follow milestones, site photos and document status from booking to handover — all in one place.</div></div>
+            </sc-if>
+            <div style="flex:1;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:24px;">
+              <div style="display:flex;gap:7px;">
+                <sc-for list="{{ obDots }}" as="d" hint-placeholder-count="3">
+                  <div style="height:7px;border-radius:4px;transition:all .3s;width:{{ d.w }};background:{{ d.c }};"></div>
+                </sc-for>
+              </div>
+              <div onClick="{{ skipOnboard }}" style="font-size:13px;font-weight:700;color:#9aa0b2;cursor:pointer;padding:8px;">Skip</div>
+            </div>
+            <div onClick="{{ nextOb }}" style="margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:18px;background:#0a4dff;color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 18px 36px -12px rgba(10,77,255,.6);transition:transform .15s;" style-active="transform:scale(.97);">
+              <span>{{ obNextLabel }}</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <!-- LOGIN / SIGNUP -->
+      <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+        <div class="nos" style="position:absolute;inset:0;z-index:40;overflow-y:auto;background:#fbfbfd;display:flex;flex-direction:column;animation:scrIn .4s ease;">
+          <div style="position:relative;height:296px;flex-shrink:0;overflow:hidden;border-radius:0 0 36px 36px;background:radial-gradient(110% 90% at 50% 8%,#1a3fd6,#0a2bb0 48%,#06165f);">
+            <div style="position:absolute;top:-50px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,122,.4),transparent 65%);"></div>
+            <div style="position:absolute;left:30px;bottom:38px;">
+              <div style="width:54px;height:54px;border-radius:16px;background:linear-gradient(155deg,#fff,#dfe8ff);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);margin-bottom:16px;"><svg width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M8 26 24 12l16 14" stroke="#0a2bb0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 24v13a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V24" stroke="#0a2bb0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 33 4 4 8-9" stroke="#00b67a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div style="font-family:Newsreader,serif;font-size:30px;font-weight:500;color:#fff;line-height:1.1;">Welcome to<br>LaunchNest</div>
+              <div style="font-size:13.5px;color:rgba(255,255,255,.72);margin-top:8px;">Verified homes, booked directly.</div>
+            </div>
+          </div>
+          <div style="flex:1;padding:26px 28px 36px;">
+            <div style="font-size:12px;font-weight:700;color:#6b7180;margin-bottom:9px;letter-spacing:.3px;">MOBILE NUMBER</div>
+            <div style="display:flex;align-items:center;gap:10px;height:58px;border-radius:16px;border:1.5px solid #e6e9f0;background:#fff;padding:0 16px;margin-bottom:14px;">
+              <span style="font-size:15px;font-weight:700;color:#0b0f17;">🇮🇳 +91</span>
+              <div style="width:1px;height:24px;background:#e6e9f0;"></div>
+              <span style="font-size:16px;font-weight:600;color:#0b0f17;letter-spacing:1px;">98765 43210</span>
+            </div>
+            <div onClick="{{ goLoginHome }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:16px;background:#0a4dff;color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 18px 36px -12px rgba(10,77,255,.55);" style-active="transform:scale(.98);">Get OTP</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:#9aa0b2;justify-content:center;margin:16px 0;"><div style="flex:1;height:1px;background:#eceef3;"></div>or continue with<div style="flex:1;height:1px;background:#eceef3;"></div></div>
+            <div onClick="{{ goLoginHome }}" style="display:flex;align-items:center;justify-content:center;gap:11px;height:54px;border-radius:16px;border:1.5px solid #e6e9f0;background:#fff;font-size:14.5px;font-weight:700;color:#1a1f2e;cursor:pointer;margin-bottom:12px;" style-active="transform:scale(.98);">
+              <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8Z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.2-2.7l-3.6-2.7c-1 .7-2.3 1.1-3.6 1.1-2.8 0-5.1-1.9-6-4.4H2.3v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M6 14.3a6.6 6.6 0 0 1 0-4.2V7.3H2.3a11 11 0 0 0 0 9.8L6 14.3Z"/><path fill="#EA4335" d="M12 5.5c1.6 0 3 .5 4.1 1.6l3.1-3.1A11 11 0 0 0 2.3 7.3L6 10.1c.9-2.6 3.2-4.6 6-4.6Z"/></svg>
+              Continue with Google
+            </div>
+            <div onClick="{{ goBuilder }}" style="display:flex;align-items:center;justify-content:space-between;height:60px;border-radius:16px;background:#0b0f17;padding:0 18px;cursor:pointer;" style-active="transform:scale(.98);">
+              <div style="display:flex;align-items:center;gap:12px;"><div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 11h.01M15 11h.01M9 14h.01M15 14h.01" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div style="font-size:14px;font-weight:800;color:#fff;">Builder login</div><div style="font-size:11px;color:rgba(255,255,255,.6);">List & manage your projects</div></div></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;font-size:11px;color:#9aa0b2;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6l8-3.5Z" stroke="#00b67a" stroke-width="1.7" stroke-linejoin="round"/></svg>Bank-grade encryption · KYC secured</div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    screen:'splash', obStep:0, city:'Mumbai',
+    detailId:'p1', detailImg:0, detailTab:'overview',
+    savedIds:['p3','p5'], selectedUnit:{num:1203,floor:12,col:'C',st:'available',price:18900000}, bookStep:0,
+    visitDate:16, visitTime:'11:30 AM',
+    income:120000, tenure:20,
+    compareIds:['p1','p5'],
+    menuOpen:false, loginStep:'phone',
+    filterBHK:'3 BHK', filterStatus:'All', exploreMap:false,
+  };
+
+  projects = [
+    {id:'p1',name:'Meridian Skyline',builder:'Auric Developers',verified:true,city:'Mumbai',area:'Worli',price:24000000,bhk:'2,3,4 BHK',status:'Under construction',rera:'P51800012345',progress:62,roi:9.2,possession:'Dec 2026',rating:4.8,reviews:214,grad:'radial-gradient(120% 90% at 75% 12%,rgba(255,255,255,.32),transparent 48%),linear-gradient(160deg,#0a2540,#143a6b 48%,#3b6fd4)',amenities:['Infinity pool','Sky lounge','Concierge','EV charging','Gym','Spa','Co-working','Landscaped deck']},
+    {id:'p2',name:'Sterling Bayview',builder:'Sterling Habitat',verified:true,city:'Bengaluru',area:'Whitefield',price:9800000,bhk:'2,3 BHK',status:'Ready to move',rera:'PRM/KA/RERA/1251',progress:100,roi:7.8,possession:'Ready',rating:4.6,reviews:188,grad:'radial-gradient(120% 90% at 75% 12%,rgba(255,255,255,.30),transparent 48%),linear-gradient(160deg,#0b3d2e,#0f6b4f 52%,#39c98a)',amenities:['Clubhouse','Pool','Gym','Kids play','Jogging track','Security','EV charging','Amphitheatre']},
+    {id:'p3',name:'Vantage One',builder:'Vantage Realty',verified:true,city:'Pune',area:'Kharadi',price:8500000,bhk:'1,2,3 BHK',status:'New launch',rera:'P52100031987',progress:18,roi:11.4,possession:'Jun 2027',rating:4.7,reviews:96,grad:'radial-gradient(120% 90% at 75% 12%,rgba(255,255,255,.30),transparent 48%),linear-gradient(160deg,#2a2440,#574b7a 55%,#b9a8df)',amenities:['Rooftop deck','Co-working','Gym','Pool','Cafe','EV charging','Smart homes','Pet park']},
+    {id:'p4',name:'Northwind Greens',builder:'Northwind Builders',verified:true,city:'Hyderabad',area:'Kokapet',price:16000000,bhk:'3,4 BHK',status:'Under construction',rera:'P02400028771',progress:44,roi:10.1,possession:'Mar 2027',rating:4.5,reviews:142,grad:'radial-gradient(120% 90% at 75% 12%,rgba(255,255,255,.30),transparent 48%),linear-gradient(160deg,#102a33,#2f6470 55%,#86c9d6)',amenities:['Forest trail','Pool','Clubhouse','Gym','Yoga deck','EV charging','Sports court','Spa']},
+    {id:'p5',name:'Aurelia Heights',builder:'Meridian Group',verified:true,city:'Gurugram',area:'Golf Course Ext',price:31000000,bhk:'3,4 BHK',status:'New launch',rera:'GGM/742/2024',progress:8,roi:12.6,possession:'Dec 2027',rating:4.9,reviews:64,grad:'radial-gradient(120% 90% at 75% 12%,rgba(255,255,255,.34),transparent 48%),linear-gradient(160deg,#3a2a1e,#8a5530 52%,#e6a86a)',amenities:['Private theatre','Sky pool','Concierge','Valet','Spa','Wine lounge','EV charging','Helipad view']},
+    {id:'p6',name:'The Quay Residences',builder:'Sterling Habitat',verified:true,city:'Mumbai',area:'Mahalaxmi',price:42000000,bhk:'4 BHK',status:'Ready to move',rera:'P51900018822',progress:100,roi:8.4,possession:'Ready',rating:4.8,reviews:121,grad:'radial-gradient(120% 90% at 75% 12%,rgba(255,255,255,.30),transparent 48%),linear-gradient(160deg,#24303a,#46586a 55%,#9fb2c4)',amenities:['Sea-view deck','Infinity pool','Concierge','Spa','Gym','Library','EV charging','Banquet']},
+  ];
+
+  cityOptions = ['Mumbai','Bengaluru','Pune','Hyderabad','Gurugram'];
+
+  componentDidMount(){ this._t=setTimeout(()=>{ this.setState(s=> s.screen==='splash'?{screen:'onboarding'}:{}); },2600); }
+  componentWillUnmount(){ clearTimeout(this._t); }
+
+  go(s){ this.setState({screen:s,menuOpen:false}); }
+  openDetail(id){ this.setState({screen:'detail',detailId:id,detailImg:0,detailTab:'overview',menuOpen:false}); }
+  toggleSave(id){ this.setState(s=>{ const h=s.savedIds.includes(id); return {savedIds:h?s.savedIds.filter(x=>x!==id):s.savedIds.concat(id)}; }); }
+  setCity(c){ this.setState({city:c}); }
+  nextOb(){ this.setState(s=> s.obStep<2?{obStep:s.obStep+1}:{screen:'login'}); }
+
+  fmtC(n){ return Math.round(n).toLocaleString('en-IN'); }
+  fmt(n){ if(n>=1e7){ let v=n/1e7; return '₹'+(Math.round(v*100)/100)+' Cr'; } if(n>=1e5){ return '₹'+Math.round(n/1e5)+' L'; } return '₹'+this.fmtC(n); }
+  statusColor(s){ return s==='New launch'?'#0A4DFF':s==='Ready to move'?'#00B67A':'#E08A2B'; }
+  statusBg(s){ return s==='New launch'?'rgba(10,77,255,.10)':s==='Ready to move'?'rgba(0,182,122,.12)':'rgba(224,138,43,.13)'; }
+
+  card(p){ const s=this.state; const saved=s.savedIds.includes(p.id); return Object.assign({},p,{ saved, priceLabel:this.fmt(p.price), sColor:this.statusColor(p.status), sBg:this.statusBg(p.status), progPct:p.progress+'%', heartFill:saved?'#ff4d6d':'none', heartStroke:saved?'#ff4d6d':'#9aa0b2', open:()=>this.openDetail(p.id), save:(e)=>{ if(e&&e.stopPropagation)e.stopPropagation(); this.toggleSave(p.id); } }); }
+
+  units(base){ const rows=[]; for(let f=14;f>=1;f--){ const cols=['A','B','C','D'].map((c,ci)=>{ const seed=(f*7+ci*5)%11; const st= f>=13?'reserved': seed<6?'available': seed<9?'booked':'reserved'; const price=base+(f-1)*180000+ci*900000; return {num:f*100+(ci+1), floor:f, col:c, st, price, label:this.fmt(price)}; }); rows.push({f, cols}); } return rows; }
+
+  emiCalc(P,annual,years){ const r=annual/100/12, n=years*12; return P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1); }
+  loanFromEmi(emi,annual,years){ const r=annual/100/12, n=years*12; return emi*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n)); }
+
+  renderVals(){
+    const s=this.state;
+    const cards=this.projects.map(p=>this.card(p));
+    const byId=id=>cards.find(c=>c.id===id);
+    const inCity=cards.filter(c=>c.city===s.city);
+    const pool=inCity.length?inCity:cards;
+    const detail=byId(s.detailId)||cards[0];
+
+    // loan
+    const maxEmi=Math.round(s.income*0.55);
+    const eligible=this.loanFromEmi(maxEmi,8.5,s.tenure);
+    const meterPct=Math.max(8,Math.min(100,Math.round(eligible/15000000*100)));
+    const banks=[
+      {bank:'HDFC Home Loans',rate:8.40,logo:'#004C8F'},
+      {bank:'State Bank of India',rate:8.50,logo:'#22409A'},
+      {bank:'ICICI Bank',rate:8.65,logo:'#AE282E'},
+      {bank:'Axis Bank',rate:8.75,logo:'#97144D'},
+    ].map(b=>Object.assign({},b,{emi:'₹'+this.fmtC(this.emiFor?this.emiFor(eligible,b.rate,s.tenure):this.emiCalc(eligible,b.rate,s.tenure))}));
+
+    // unit breakdown
+    let breakdown=[], tokenAmt='—', unitTotal='—';
+    if(s.selectedUnit){ const u=s.selectedUnit; const stamp=Math.round(u.price*0.06), gst=Math.round(u.price*0.05), plc=Math.round(u.price*0.03), other=350000; const total=u.price+stamp+gst+plc+other;
+      breakdown=[{k:'Base price',v:'₹'+this.fmtC(u.price)},{k:'PLC (preferential location)',v:'₹'+this.fmtC(plc)},{k:'GST (5%)',v:'₹'+this.fmtC(gst)},{k:'Stamp duty & registration',v:'₹'+this.fmtC(stamp)},{k:'Other charges',v:'₹'+this.fmtC(other)}];
+      unitTotal='₹'+this.fmtC(total); tokenAmt='₹'+this.fmtC(Math.round(u.price*0.05)); }
+
+    // compare
+    const cA=byId(s.compareIds[0]), cB=byId(s.compareIds[1]);
+
+    // menu
+    const mk=(scr,label,n,bg)=>({label,n,bg,go:()=>this.go(scr)});
+    const menuItems=[
+      mk('splash','Splash','S','#0A4DFF'),mk('onboarding','Onboarding','O','#0A4DFF'),mk('login','Login / Signup','L','#0A4DFF'),
+      mk('home','Home','H','#00B67A'),mk('explore','Explore','E','#00B67A'),mk('detail','Property Detail','P','#00B67A'),
+      mk('unit','Unit Selection','U','#00B67A'),mk('booking','Booking Flow','B','#00B67A'),mk('visits','Site Visit Scheduler','V','#00B67A'),
+      mk('compare','Compare Projects','C','#00B67A'),mk('construction','Construction Updates','T','#E08A2B'),mk('profile','Profile','M','#00B67A'),
+      mk('loan','Loan Eligibility','₹','#0A4DFF'),mk('notifications','Notifications','N','#0A4DFF'),
+      mk('builder','Builder Dashboard','D','#111726'),mk('admin','Admin Dashboard','A','#111726'),
+    ];
+
+    const navScreens=['home','explore','compare','visits','profile'];
+    const showNav=navScreens.includes(s.screen);
+    const ac='#0A4DFF', inac='#9aa0b2';
+    const darkStatus=['splash','onboarding','detail','construction','builder'].includes(s.screen);
+
+    return {
+      statusColor: darkStatus?'#ffffff':'#0b0f17',
+      isSplash:s.screen==='splash', isOnboarding:s.screen==='onboarding', isLogin:s.screen==='login',
+      isHome:s.screen==='home', isExplore:s.screen==='explore', isCompare:s.screen==='compare',
+      isVisits:s.screen==='visits', isProfile:s.screen==='profile', isDetail:s.screen==='detail',
+      isUnit:s.screen==='unit', isBooking:s.screen==='booking', isConstruction:s.screen==='construction',
+      isLoan:s.screen==='loan', isNotifications:s.screen==='notifications', isBuilder:s.screen==='builder', isAdmin:s.screen==='admin',
+      showNav,
+      cHome:s.screen==='home'?ac:inac, cExplore:s.screen==='explore'?ac:inac, cCompare:s.screen==='compare'?ac:inac, cVisits:s.screen==='visits'?ac:inac, cProfile:s.screen==='profile'?ac:inac,
+      fHome:s.screen==='home'?'rgba(10,77,255,.12)':'none',
+      goHome:()=>this.go('home'), goExplore:()=>this.go('explore'), goCompare:()=>this.go('compare'), goVisits:()=>this.go('visits'), goProfile:()=>this.go('profile'),
+      goOnboard:()=>this.go('onboarding'),
+      obStep:s.obStep, ob0:s.obStep===0, ob1:s.obStep===1, ob2:s.obStep===2,
+      nextOb:()=>this.nextOb(), skipOnboard:()=>this.go('login'),
+      obDots:[0,1,2].map(i=>({on:i===s.obStep, w:i===s.obStep?'22px':'7px', c:i===s.obStep?'#0a4dff':'#d6dae4'})),
+      obNextLabel:s.obStep<2?'Continue':'Get started',
+      goLoginHome:()=>this.go('home'), goBuilder:()=>this.go('builder'),
+      menuOpen:s.menuOpen, toggleMenu:()=>this.setState(x=>({menuOpen:!x.menuOpen})), closeMenu:()=>this.setState({menuOpen:false}), stop:(e)=>e.stopPropagation(),
+      menuItems,
+      city:s.city, cityOptions:this.cityOptions, setCity:(c)=>this.setCity(c),
+      cityOpen:s.cityOpen, openCity:()=>this.setState({cityOpen:true}), closeCity:()=>this.setState({cityOpen:false}),
+      cityList:this.cityOptions.map(c=>({name:c, sel:c===s.city, bg:c===s.city?'rgba(10,77,255,.06)':'#f7f8fb', ic:c===s.city?'#0a4dff':'#9aa0b2', tc:c===s.city?'#0a4dff':'#1a1f2e', pick:()=>this.setState({city:c,cityOpen:false})})),
+      goNotif:()=>this.go('notifications'),
+      cards, allCards:cards, pool,
+      newLaunches:cards.filter(c=>c.status==='New launch'),
+      ready:cards.filter(c=>c.status==='Ready to move'),
+      underC:cards.filter(c=>c.status==='Under construction'),
+      trending:[cards[0],cards[4],cards[2],cards[5]],
+      hotspots:cards.slice().sort((a,b)=>b.roi-a.roi).slice(0,4),
+      detail, detailImg:s.detailImg, detailTab:s.detailTab,
+      setDetailImg:(i)=>this.setState({detailImg:i}), setDetailTab:(t)=>this.setState({detailTab:t}),
+      detailSaved:s.savedIds.includes(detail.id),
+      detailHeartFill:s.savedIds.includes(detail.id)?'#ff4d6d':'none',
+      detailHeartStroke:s.savedIds.includes(detail.id)?'#ff4d6d':'#0b0f17',
+      detailSave:()=>this.toggleSave(detail.id),
+      detailGrads:[detail.grad, 'radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.28),transparent 50%),linear-gradient(150deg,#1a2540,#3b6fd4)','radial-gradient(110% 90% at 70% 80%,rgba(255,255,255,.22),transparent 50%),linear-gradient(200deg,#0b3d2e,#39c98a)','linear-gradient(160deg,#24303a,#9fb2c4)'],
+      detailImgList:[0,1,2,3].map(i=>({i, sel:i===s.detailImg, bd:i===s.detailImg?'#0a4dff':'transparent', op:i===s.detailImg?'1':'.6', set:()=>this.setState({detailImg:i})})),
+      detailBg:[detail.grad, 'radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.28),transparent 50%),linear-gradient(150deg,#1a2540,#3b6fd4)','radial-gradient(110% 90% at 70% 80%,rgba(255,255,255,.22),transparent 50%),linear-gradient(200deg,#0b3d2e,#39c98a)','linear-gradient(160deg,#24303a,#9fb2c4)'][s.detailImg],
+      detailStatusColor:this.statusColor(detail.status), detailStatusBg:this.statusBg(detail.status),
+      detailDots:[0,1,2,3].map(i=>({on:i===s.detailImg, w:i===s.detailImg?'20px':'6px', c:i===s.detailImg?'#fff':'rgba(255,255,255,.45)'})),
+      detailEmi:'₹'+this.fmtC(this.emiCalc(detail.price*0.8,8.5,20)),
+      detailAmenIcons:detail.amenities.map((a,i)=>({a, ic:['#0a4dff','#00b67a','#6c47b6','#e08a2b'][i%4], bgc:['rgba(10,77,255,.09)','rgba(0,182,122,.1)','rgba(108,71,182,.09)','rgba(224,138,43,.1)'][i%4]})),
+      floorPlans:[{t:'2 BHK',a:'1,240 sq.ft',p:this.fmt(detail.price)},{t:'3 BHK',a:'1,720 sq.ft',p:this.fmt(detail.price*1.35)},{t:'4 BHK',a:'2,460 sq.ft',p:this.fmt(detail.price*1.9)}],
+      milestones:[{t:'Excavation & foundation',done:true,date:'Completed Mar 2024'},{t:'RCC structure — 14 floors',done:true,date:'Completed Jan 2025'},{t:'Brickwork & plastering',done:detail.progress>55,date:detail.progress>55?'In progress':'Upcoming'},{t:'MEP & finishing',done:false,date:'Est. Q2 2026'},{t:'Handover',done:false,date:detail.possession}],
+      openLoan:()=>this.go('loan'),
+      goBuilderBack:()=>this.go('login'),
+      builderLeads:[
+        {name:'Aarav Mehta',proj:'Meridian Skyline',stage:'Hot · token pending',color:'#e08a2b',init:'AM',time:'waiting 2h'},
+        {name:'Sneha Rao',proj:'Aurelia Heights',stage:'Site visit booked',color:'#0a4dff',init:'SR',time:'visits Sat 11 am'},
+        {name:'Vikram Iyer',proj:'Meridian Skyline',stage:'Negotiating',color:'#6c47b6',init:'VI',time:'asked for floor plan'},
+        {name:'Neha Gupta',proj:'The Quay',stage:'New enquiry',color:'#00b67a',init:'NG',time:'5 min ago'},
+      ],
+      leadFunnel:[
+        {label:'ENQUIRIES',n:214,color:'#fff'},
+        {label:'SITE VISITS',n:57,color:'#5b8cff'},
+        {label:'NEGOTIATING',n:23,color:'#c9a2ff'},
+        {label:'BOOKED',n:38,color:'#00d492'},
+      ],
+      builderInventory:[
+        {tower:'Tower A · 2BHK',total:48,sold:31,price:'₹1.24 Cr',pace:'Selling fast · 6/wk',paceColor:'#00d492'},
+        {tower:'Tower A · 3BHK',total:36,sold:18,price:'₹1.92 Cr',pace:'Steady · 3/wk',paceColor:'#5b8cff'},
+        {tower:'Tower B · 4BHK',total:24,sold:9,price:'₹3.10 Cr',pace:'Slow · consider offer',paceColor:'#ffb86b'},
+      ].map(t=>Object.assign({},t,{pct:Math.round(t.sold/t.total*100)+'%', left:t.total-t.sold})),
+      constMilestones:[
+        {t:'Site handover & excavation',d:'Mar 2024',done:true,pct:100},
+        {t:'Foundation & RCC podium',d:'Aug 2024',done:true,pct:100},
+        {t:'Superstructure — 14 floors',d:'Jan 2025',done:true,pct:100},
+        {t:'Brickwork & plastering',d:'In progress',done:false,active:true,pct:62},
+        {t:'MEP, lifts & facade',d:'Est. Q4 2025',done:false,pct:0},
+        {t:'Finishing & OC',d:'Est. Q2 2026',done:false,pct:0},
+      ].map(m=>Object.assign({},m,{ dot:m.done?'#00b67a':m.active?'#0a4dff':'#d6dae4', ring:m.done?'rgba(0,182,122,.15)':m.active?'rgba(10,77,255,.15)':'rgba(214,218,228,.4)', tcol:m.done||m.active?'#0b0f17':'#9aa0b2', barW:m.pct+'%' })),
+      chartBars:[['Jan',46],['Feb',58],['Mar',52],['Apr',71],['May',64],['Jun',83],['Jul',100]].map(([m,h],i)=>({m, h:h+'%', bg:i===6?'linear-gradient(180deg,#00b67a,#0a4dff)':'rgba(255,255,255,.18)'})),
+      adminBuilders:[
+        {name:'Skyline Estates',city:'Mumbai',docs:'12 docs',init:'SE',color:'#0a4dff'},
+        {name:'Greenfield Homes',city:'Pune',docs:'8 docs',init:'GH',color:'#00b67a'},
+        {name:'Crest Realty',city:'Hyderabad',docs:'15 docs',init:'CR',color:'#6c47b6'},
+      ],
+      savedCards:s.savedIds.map(id=>byId(id)).filter(Boolean),
+      savedCount:s.savedIds.length,
+      profileMenu:[
+        {label:'Visit history',sub:'3 scheduled · 5 completed',scr:'visits',color:'#0a4dff',bg:'rgba(10,77,255,.09)'},
+        {label:'My documents',sub:'KYC, agreements, receipts',scr:'booking',color:'#e08a2b',bg:'rgba(224,138,43,.1)'},
+        {label:'Loan status',sub:'Pre-approved · ₹2.1 Cr',scr:'loan',color:'#00b67a',bg:'rgba(0,182,122,.1)'},
+        {label:'Help & support',sub:'Chat with our team',scr:'notifications',color:'#6c47b6',bg:'rgba(108,71,182,.09)'},
+      ].map(m=>Object.assign({},m,{go:()=>this.go(m.scr)})),
+      detailOpenP1:()=>this.openDetail(s.detailId),
+      notifGroups:[
+        {day:'Today', items:[
+          {type:'Price drop',title:'Vantage One dropped ₹2.4L',sub:'2 BHK units · limited time',color:'#00b67a',unread:true},
+          {type:'Construction',title:'Meridian Skyline now 62% complete',sub:'New site photos available',color:'#0a4dff',unread:true},
+        ]},
+        {day:'This week', items:[
+          {type:'New launch',title:'Aurelia Heights is now live',sub:'Launch-week pricing · Gurugram',color:'#6c47b6',unread:false},
+          {type:'Booking',title:'Site visit reminder — tomorrow 11:30 AM',sub:'Sterling Bayview with Priya K.',color:'#e08a2b',unread:false},
+          {type:'Price drop',title:'The Quay Residences price revised',sub:'4 BHK · Mahalaxmi',color:'#00b67a',unread:false},
+        ]},
+      ].map(g=>({ day:g.day, items:g.items.map(n=>Object.assign({},n,{
+        bg:n.unread?'#fff':'#fff',
+        bd:n.unread?'rgba(10,77,255,.16)':'#eef0f5',
+        iconBg: n.color==='#00b67a'?'rgba(0,182,122,.1)':n.color==='#0a4dff'?'rgba(10,77,255,.09)':n.color==='#6c47b6'?'rgba(108,71,182,.09)':'rgba(224,138,43,.1)',
+      })) })),
+      detailTabs:[['overview','Overview'],['plans','Floor plans'],['amenities','Amenities'],['location','Location']].map(([k,label])=>({k,label,set:()=>this.setState({detailTab:k}), c:s.detailTab===k?'#0b0f17':'#9aa0b2', bd:s.detailTab===k?'#0a4dff':'transparent'})),
+      tabOverview:s.detailTab==='overview', tabPlans:s.detailTab==='plans', tabAmenities:s.detailTab==='amenities', tabLocation:s.detailTab==='location',
+      openUnit:()=>this.go('unit'), openBooking:()=>this.go('booking'), openVisit:()=>this.go('visits'), openConstruction:()=>this.go('construction'),
+      openDetailBack:()=>this.go('detail'),
+      unitRows:this.units(detail.price).map(row=>({ f:row.f, cols:row.cols.map(u=>{
+        const seld = s.selectedUnit && s.selectedUnit.num===u.num;
+        const av=u.st==='available';
+        return Object.assign({},u,{
+          tap:()=>{ if(av) this.setState({selectedUnit:u}); },
+          cur:av?'pointer':'default',
+          bg: seld?'#0a4dff': u.st==='available'?'#fff': u.st==='reserved'?'#e08a2b':'#d6dae4',
+          fg: seld?'#fff': u.st==='available'?'#0b8a5c': u.st==='reserved'?'#fff':'#9aa0b2',
+          bd: seld?'1.5px solid #0a4dff': u.st==='available'?'1.5px solid #00b67a':'1.5px solid transparent',
+        }); }) })),
+      selectedUnit:s.selectedUnit, hasUnit:!!s.selectedUnit,
+      unitName:s.selectedUnit?('Unit '+s.selectedUnit.num+' · Floor '+s.selectedUnit.floor):'—',
+      unitConfig:detail.bhk.split(',')[1]?detail.bhk.split(',')[1].trim():detail.bhk,
+      breakdown, unitTotal, tokenAmt,
+      unitCtaBg:s.selectedUnit?'#0a4dff':'#c2c7d2',
+      unitCtaLabel:s.selectedUnit?'Reserve with token':'Select a unit above',
+      unitCtaSub:s.selectedUnit?('Token '+tokenAmt):'Tap an available unit',
+      unitProceed:()=>{ if(s.selectedUnit) this.setState({screen:'booking',bookStep:0}); },
+      bookStep:s.bookStep, setBookStep:(n)=>this.setState({bookStep:n}),
+      bookStepName:['Unit','KYC','Documents','Payment','Confirmed'][s.bookStep],
+      bookBack:()=>this.setState(x=> x.bookStep>0?{bookStep:x.bookStep-1}:{screen:'unit'}),
+      bs0:s.bookStep===0,bs1:s.bookStep===1,bs2:s.bookStep===2,bs3:s.bookStep===3,bs4:s.bookStep===4,
+      bookCtaLabel:['Confirm unit','Verify & continue','Continue','Pay '+tokenAmt+' securely','View my bookings'][s.bookStep],
+      bookCtaBg:s.bookStep===4?'#00b67a':'#0a4dff',
+      bookArrowOp:s.bookStep===4?'0':'1',
+      bookCta:()=>{ if(s.bookStep<4) this.setState(x=>({bookStep:x.bookStep+1})); else this.go('profile'); },
+      bookSteps:['Unit','KYC','Docs','Pay','Done'].map((l,i)=>({ l, num:i+1, flex:i<4?'1':'0 0 auto',
+        mark: i<s.bookStep?'✓':String(i+1),
+        bg: i<s.bookStep?'#00b67a': i===s.bookStep?'#0a4dff':'#fff',
+        fg: i<=s.bookStep?'#fff':'#9aa0b2',
+        bd: i>s.bookStep?'1.5px solid #d6dae4':'1.5px solid transparent',
+        line:i<4, lineBg:i<s.bookStep?'#00b67a':'#e6e9f0' })),
+      income:s.income, tenure:s.tenure,
+      setIncome:(e)=>this.setState({income:parseInt(e.target.value)}),
+      setTenure:(t)=>this.setState({tenure:t}),
+      incomeLabel:'₹'+this.fmtC(s.income), maxEmiLabel:'₹'+this.fmtC(maxEmi),
+      eligibleLabel:this.fmt(eligible), meterPct, meterDeg:Math.round(meterPct*1.8), banks,
+      incomeSliderPct:Math.round((s.income-40000)/(500000-40000)*100)+'%',
+      tenureChips:[10,15,20,25,30].map(t=>({t, label:t+' yr', sel:t===s.tenure, bg:t===s.tenure?'#0a4dff':'#fff', fg:t===s.tenure?'#fff':'#4a5468', bd:t===s.tenure?'#0a4dff':'#e6e9f0', set:()=>this.setState({tenure:t})})),
+      meterLabel: meterPct>75?'Excellent':meterPct>50?'Strong':meterPct>30?'Good':'Fair',
+      meterColor: meterPct>75?'#00b67a':meterPct>50?'#0a4dff':meterPct>30?'#e08a2b':'#ff7a90',
+      compareIds:s.compareIds, cA, cB,
+      openCompareA:()=>this.openDetail(s.compareIds[0]), openCompareB:()=>this.openDetail(s.compareIds[1]),
+      cmpWinner: cA&&cB?(cA.roi>=cB.roi?cA.name:cB.name):'',
+      cmpRows: cA&&cB?[
+        {k:'Starting price',a:cA.priceLabel,b:cB.priceLabel,aColor:'#0b0f17',bColor:'#0b0f17'},
+        {k:'Configuration',a:cA.bhk,b:cB.bhk,aColor:'#0b0f17',bColor:'#0b0f17'},
+        {k:'Possession',a:cA.possession,b:cB.possession,aColor:'#0b0f17',bColor:'#0b0f17'},
+        {k:'Est. ROI / yr',a:cA.roi+'%',b:cB.roi+'%',aColor:cA.roi>=cB.roi?'#0b8a5c':'#0b0f17',bColor:cB.roi>cA.roi?'#0b8a5c':'#0b0f17'},
+        {k:'Builder rating',a:cA.rating+' ★',b:cB.rating+' ★',aColor:'#0b0f17',bColor:'#0b0f17'},
+        {k:'Status',a:cA.status,b:cB.status,aColor:'#0b0f17',bColor:'#0b0f17'},
+        {k:'RERA ID',a:cA.rera,b:cB.rera,aColor:'#6b7180',bColor:'#6b7180'},
+        {k:'Amenities',a:cA.amenities.length+'+',b:cB.amenities.length+'+',aColor:'#0b0f17',bColor:'#0b0f17'},
+      ]:[],
+      visitDate:s.visitDate, visitTime:s.visitTime, visitMonth:'July 2026',
+      weekLabels:['S','M','T','W','T','F','S'],
+      visitSummary:'Jul '+s.visitDate+' · '+s.visitTime,
+      calDays:[...Array(35)].map((_,i)=>{ const day=i-2; const valid=day>=1&&day<=31; const past=day<14; const sel=day===s.visitDate;
+        return {day, label: valid?String(day):'', valid, sel,
+          cur: valid&&!past?'pointer':'default',
+          bg: sel?'#0a4dff': (valid&&!past?'#f6f7fb':'transparent'),
+          fg: sel?'#fff': (!valid?'transparent': past?'#d6dae4':'#1a1f2e'),
+          set:()=> valid&&!past && this.setState({visitDate:day}) }; }),
+      timeSlots:['09:00 AM','10:30 AM','11:30 AM','01:00 PM','03:30 PM','05:00 PM'].map(t=>({t,sel:t===s.visitTime, bg:t===s.visitTime?'#0a4dff':'#fff', fg:t===s.visitTime?'#fff':'#1a1f2e', bd:t===s.visitTime?'1.5px solid #0a4dff':'1.5px solid #e6e9f0', set:()=>this.setState({visitTime:t})})),
+      filterBHK:s.filterBHK, filterStatus:s.filterStatus, exploreMap:s.exploreMap,
+      toggleMap:()=>this.setState(x=>({exploreMap:!x.exploreMap})),
+      mapLabel:s.exploreMap?'List':'Map', mapNotMap:!s.exploreMap,
+      setFilterStatus:(f)=>this.setState({filterStatus:f}),
+      statusChips:['All','New launch','Ready to move','Under construction'].map(f=>({f, sel:f===s.filterStatus, bg:f===s.filterStatus?'#0b0f17':'#fff', tc:f===s.filterStatus?'#fff':'#4a5468', bd:f===s.filterStatus?'#0b0f17':'#e6e9f0', set:()=>this.setState({filterStatus:f})})),
+      exploreList:(s.filterStatus==='All'?cards:cards.filter(c=>c.status===s.filterStatus)),
+      exploreCount:(s.filterStatus==='All'?cards:cards.filter(c=>c.status===s.filterStatus)).length,
+      filterPills:[{k:'Budget',v:'₹50L–4Cr'},{k:'BHK',v:s.filterBHK},{k:'Possession',v:'Any'},{k:'Builder',v:'All'},{k:'Amenities',v:'8+'}],
+      mapPins:cards.map((c,i)=>({label:c.priceLabel, top:[28,46,38,62,22,54][i]+'%', left:[24,58,40,72,66,30][i]+'%', open:()=>this.openDetail(c.id)})),
+    };
+  }
+  emiFor(P,annual,years){ return this.emiCalc(P,annual,years); }
+}
+</script>
+</body>
+</html>
