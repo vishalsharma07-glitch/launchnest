@@ -8,7 +8,7 @@ import { cityOptions } from '../src/data/projects';
 import { useApp } from '../src/state/AppState';
 import { Sans, Serif } from '../src/components/UI';
 import { BackIcon, ArrowRightIcon, CheckIcon, CheckCircleIcon, ShieldCheckIcon, WarnIcon } from '../src/components/Icons';
-import { ReraVerdict, detectState, verifyRera } from '../src/services/rera';
+import { ReraVerdict, detectState, isPlausibleRera, verifyRera } from '../src/services/rera';
 
 const STEP_NAMES = ['Project details', 'RERA verification', 'Inventory & pricing', 'Review & submit'];
 const BHK_OPTIONS = ['1 BHK', '2 BHK', '3 BHK', '4 BHK', '4+ BHK'];
@@ -78,6 +78,7 @@ export default function UploadProject() {
     .join(',') + ' BHK';
   const priceNum = Number(price) || 0;
   const reraState = detectState(rera);
+  const reraPlausible = isPlausibleRera(rera);
 
   const detailsOk = name.trim().length >= 3 && area.trim().length >= 2 && bhks.length > 0;
   const reraOk = verdict?.status === 'verified' || verdict?.status === 'manual_review';
@@ -206,19 +207,23 @@ export default function UploadProject() {
             <Field label="RERA REGISTRATION NUMBER" value={rera} onChange={(v) => { setRera(v); setVerdict(null); }} placeholder="e.g. P51800012345" autoCapitalize="characters" />
             {rera.trim().length > 3 && (
               <Sans size={11.5} weight={700} color={reraState ? '#5b8cff' : '#ffb86b'} style={{ marginTop: -6, marginBottom: 12 }}>
-                {reraState ? `Format recognised · ${reraState} RERA` : 'Format not yet recognised — keep typing or check the number'}
+                {reraState
+                  ? `Format recognised · ${reraState} RERA`
+                  : reraPlausible
+                    ? 'State not auto-detected — you can still verify; unmatched numbers go to manual review'
+                    : 'Keep typing — RERA numbers are at least 8 characters'}
               </Sans>
             )}
             <Pressable
-              disabled={!reraState || checking}
+              disabled={!reraPlausible || checking}
               onPress={runCheck}
               style={{
                 height: 50, borderRadius: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-                backgroundColor: reraState && !checking ? colors.blue : 'rgba(255,255,255,.08)',
+                backgroundColor: reraPlausible && !checking ? colors.blue : 'rgba(255,255,255,.08)',
               }}
             >
               {checking ? <ActivityIndicator color="#fff" /> : null}
-              <Sans size={14} weight={800} color={reraState && !checking ? '#fff' : 'rgba(255,255,255,.4)'}>
+              <Sans size={14} weight={800} color={reraPlausible && !checking ? '#fff' : 'rgba(255,255,255,.4)'}>
                 {checking ? 'Checking registry…' : 'Verify against RERA registry'}
               </Sans>
             </Pressable>

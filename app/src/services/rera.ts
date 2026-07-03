@@ -28,17 +28,37 @@ export type ReraVerdict =
   | { status: 'manual_review'; reason: string }
   | { status: 'invalid_format'; reason: string };
 
-/** Registration-number shapes per state; used to route to the right registry. */
+/**
+ * Registration-number shapes per state; used to route to the right registry.
+ * These are routing hints, not gatekeepers — an id that matches none of them
+ * still goes to manual review rather than being rejected (states revise their
+ * numbering, and buyers paste ids with stray spaces/dashes all the time).
+ */
 const STATE_FORMATS: { state: string; re: RegExp }[] = [
-  { state: 'Maharashtra', re: /^P5\d{10}$/i },
-  { state: 'Karnataka', re: /^PRM\/KA\/RERA\/\d{3,6}$/i },
-  { state: 'Telangana', re: /^P0\d{10}$/i },
-  { state: 'Haryana', re: /^(GGM|RC)\/\d{2,4}\/\d{4}$/i },
+  { state: 'Maharashtra', re: /^P[59]\d{10}$/i },       // e.g. P51800012345, P99000046142
+  { state: 'Telangana', re: /^P[0-2]\d{10}$/i },        // e.g. P02400003404
+  { state: 'Uttar Pradesh', re: /^UPRERAPRJ\d{4,10}$/i },
+  { state: 'Karnataka', re: /^PRM\/KA\/RERA\/\d+(\/.+)?$/i }, // PRM/KA/RERA/1251/446/PR/…
+  { state: 'Haryana', re: /^(RC|GGM|HRERA|RERA-GRG)[/-].+/i },
+  { state: 'Delhi', re: /^DLRERA\d{4}[A-Z]\d+$/i },
+  { state: 'Tamil Nadu', re: /^TN\/\d+\/.+/i },
+  { state: 'Gujarat', re: /^PR\/GJ\/.+/i },
+  { state: 'Madhya Pradesh', re: /^P-[A-Z]{3}-\d{2}-\d+$/i },
 ];
 
+function normalize(id: string): string {
+  return id.trim().toUpperCase().replace(/\s+/g, '');
+}
+
 export function detectState(id: string): string | null {
-  const clean = id.trim().toUpperCase();
+  const clean = normalize(id);
   return STATE_FORMATS.find((f) => f.re.test(clean))?.state ?? null;
+}
+
+/** Loose gate: long enough and made of registry-ish characters. */
+export function isPlausibleRera(id: string): boolean {
+  const clean = normalize(id);
+  return clean.length >= 8 && /^[A-Z0-9/\-.]+$/.test(clean);
 }
 
 /** Seeded registry standing in for the bulk-ingested MahaRERA lists. */
@@ -61,11 +81,11 @@ function similar(a: string, b: string): boolean {
  * cross-check the promoter the builder claims to be.
  */
 export async function verifyRera(id: string, claimedPromoter: string): Promise<ReraVerdict> {
-  const clean = id.trim().toUpperCase();
-  const state = detectState(clean);
-  if (!state) {
-    return { status: 'invalid_format', reason: 'Not a recognised RERA registration number format' };
+  const clean = normalize(id);
+  if (!isPlausibleRera(clean)) {
+    return { status: 'invalid_format', reason: 'Too short or contains characters no RERA registry uses — double-check the number' };
   }
+  const state = detectState(clean);
 
   // simulated network/lookup latency
   await new Promise((r) => setTimeout(r, 1400));
@@ -73,7 +93,12 @@ export async function verifyRera(id: string, claimedPromoter: string): Promise<R
   const record = REGISTRY.find((r) => r.id === clean);
   if (!record) {
     // In production: fall through to the live-portal scraper before queueing.
-    return { status: 'manual_review', reason: `${state} RERA number not in our registry snapshot — queued for admin verification` };
+    return {
+      status: 'manual_review',
+      reason: state
+        ? `${state} RERA number not in our registry snapshot — queued for admin verification`
+        : 'Format not matched to a known state registry — queued for admin verification',
+    };
   }
   if (record.status !== 'registered') {
     return { status: 'mismatch', record, reason: `Registration is ${record.status} (valid till ${record.validTill})` };
