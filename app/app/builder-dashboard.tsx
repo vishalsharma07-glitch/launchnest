@@ -3,7 +3,8 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors } from '../src/theme';
+import { colors, fmt } from '../src/theme';
+import { useApp } from '../src/state/AppState';
 import { Sans } from '../src/components/UI';
 import { LogoutIcon, PlusIcon, ShieldCheckIcon, StarIcon } from '../src/components/Icons';
 
@@ -44,6 +45,7 @@ const glass = { backgroundColor: 'rgba(255,255,255,.06)', borderWidth: 1, border
 export default function BuilderDashboard() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { uploads } = useApp();
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.bgDark }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 + insets.bottom }}>
@@ -126,16 +128,51 @@ export default function BuilderDashboard() {
 
       {/* quick actions */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 22, paddingTop: 14 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 11, paddingHorizontal: 15, borderRadius: 14, backgroundColor: colors.blue }}>
+        <Pressable
+          onPress={() => router.push('/upload-project')}
+          style={({ pressed }) => ({
+            flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 11, paddingHorizontal: 15,
+            borderRadius: 14, backgroundColor: colors.blue, transform: [{ scale: pressed ? 0.97 : 1 }],
+          })}
+        >
           <PlusIcon size={16} color="#fff" />
           <Sans size={12.5} weight={800} color="#fff">Upload project</Sans>
-        </View>
+        </Pressable>
         {['Manage inventory', 'Run an offer', 'Visit slots'].map((a) => (
           <View key={a} style={{ justifyContent: 'center', paddingVertical: 11, paddingHorizontal: 15, borderRadius: 14, backgroundColor: 'rgba(255,255,255,.07)' }}>
             <Sans size={12.5} weight={800} color="#fff">{a}</Sans>
           </View>
         ))}
       </ScrollView>
+
+      {/* submitted projects */}
+      {uploads.length > 0 && (
+        <View style={{ paddingHorizontal: 22, paddingTop: 16 }}>
+          <Sans size={13} weight={800} color="#fff" style={{ marginBottom: 12 }}>Your submissions</Sans>
+          <View style={{ gap: 10 }}>
+            {uploads.map((u) => (
+              <View key={u.rera + u.name} style={{ padding: 14, borderRadius: 16, backgroundColor: 'rgba(255,255,255,.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,.07)' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Sans size={14} weight={800} color="#fff">{u.name}</Sans>
+                  <View
+                    style={{
+                      paddingVertical: 4, paddingHorizontal: 10, borderRadius: 20,
+                      backgroundColor: u.reraStatus === 'verified' ? 'rgba(0,182,122,.15)' : 'rgba(255,176,32,.13)',
+                    }}
+                  >
+                    <Sans size={10} weight={800} color={u.reraStatus === 'verified' ? '#00d492' : '#ffb86b'}>
+                      {u.reraStatus === 'verified' ? 'RERA verified · in review' : 'Awaiting RERA check'}
+                    </Sans>
+                  </View>
+                </View>
+                <Sans size={11} color="rgba(255,255,255,.5)" style={{ marginTop: 3 }}>
+                  {u.area}, {u.city} · {u.bhk} · {u.units} units · from {fmt(u.price)}
+                </Sans>
+              </View>
+            ))}
+          </View>
+        </View>
+      )}
 
       {/* live inventory */}
       <View style={{ paddingHorizontal: 22, paddingTop: 16 }}>

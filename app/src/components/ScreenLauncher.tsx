@@ -22,6 +22,7 @@ const ITEMS: { label: string; n: string; bg: string; href: string }[] = [
   { label: 'Loan Eligibility', n: '₹', bg: colors.blue, href: '/loan' },
   { label: 'Notifications', n: 'N', bg: colors.blue, href: '/notifications' },
   { label: 'Builder Dashboard', n: 'D', bg: '#111726', href: '/builder-dashboard' },
+  { label: 'Upload Project (RERA check)', n: 'R', bg: '#111726', href: '/upload-project' },
   { label: 'Admin Dashboard', n: 'A', bg: '#111726', href: '/admin-dashboard' },
 ];
 
