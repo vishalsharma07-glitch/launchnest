@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
   Manrope_400Regular,
   Manrope_500Medium,
@@ -33,18 +34,24 @@ export default function RootLayout() {
   });
 
   if (!loaded) {
-    return <View style={{ flex: 1, backgroundColor: colors.blueDeep }} />;
+    return (
+      <SafeAreaProvider>
+        <View style={{ flex: 1, backgroundColor: colors.blueDeep }} />
+      </SafeAreaProvider>
+    );
   }
 
   return (
-    <AppStateProvider>
-      <StatusBar style="auto" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="onboarding" />
-        <Stack.Screen name="login" />
-        <Stack.Screen name="(tabs)" />
-      </Stack>
-    </AppStateProvider>
+    <SafeAreaProvider>
+      <AppStateProvider>
+        <StatusBar style="auto" />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="onboarding" />
+          <Stack.Screen name="login" />
+          <Stack.Screen name="(tabs)" />
+        </Stack>
+      </AppStateProvider>
+    </SafeAreaProvider>
   );
 }
