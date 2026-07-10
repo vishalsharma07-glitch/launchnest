@@ -1,0 +1,22 @@
+{
+  "name": "launchnest-rera-service",
+  "version": "1.0.0",
+  "description": "LaunchNest RERA verification service — registry cache + live portal scraper with manual-review fallback",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "test": "tsx --test test/*.test.ts",
+    "ingest:maharera": "tsx src/ingest/maharera-list.ts"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
