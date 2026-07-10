@@ -1,0 +1,6 @@
+node_modules/
+.expo/
+build/
+.dart_tool/
+server/data/
+*.log
